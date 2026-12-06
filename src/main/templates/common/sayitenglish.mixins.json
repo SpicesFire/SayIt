@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "com.spicesfire.sayitenglish.mixin",
+	"compatibilityLevel": "${mixin_java}",<% if (loader == "forge" && java_version == "17") { %>
+	"refmap": "${mod_id}.refmap.json",<% } %>
+	"mixins": [
+	],
+	"client": [
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

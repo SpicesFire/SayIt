@@ -1,0 +1,79 @@
+SayIt bundles third-party software:
+
+Vosk API (Java bindings and native libraries libvosk, libgcc_s_seh-1, libstdc++-6, libwinpthread-1)
+  https://github.com/alphacep/vosk-api
+  Copyright 2019-2022 Alpha Cephei Inc.
+  Licensed under the Apache License, Version 2.0: https://www.apache.org/licenses/LICENSE-2.0
+  (The MinGW runtime DLLs shipped with Vosk are under the GCC Runtime Library Exception / ZPL-2.1 for winpthreads.)
+
+Speech models are NOT bundled. On first use the small Vosk model of the language you learn is downloaded
+from https://alphacephei.com/vosk/models (Apache 2.0) into config/sayitenglish/models/.
+
+whisper-jni (Java bindings and native libraries for whisper.cpp)
+  https://github.com/GiviMAD/whisper-jni — Apache License 2.0
+  whisper.cpp / ggml — https://github.com/ggerganov/whisper.cpp — MIT License
+
+The Norwegian model (NB-Whisper base, National Library of Norway, Apache 2.0) is NOT bundled; it is downloaded
+from https://huggingface.co/NbAiLab/nb-whisper-base the first time Norwegian is used.
+
+sayitenglish-lib/kuromoji-core-0.9.0.jar, sayitenglish-lib/kuromoji-ipadic-0.9.0.jar — Japanese morphological analyzer
+  https://github.com/atilika/kuromoji — Copyright Atilika Inc. — Apache License 2.0
+  Includes the IPADIC dictionary (Copyright 2000-2007 Nara Institute of Science and Technology; free to use,
+  copy, modify and distribute with this notice). Bundled inside the mod jar and only used when Japanese is chosen.
+
+sherpa-onnx (Java bindings and native libraries sherpa-onnx-jni, for the built-in teacher voice)
+  https://github.com/k2-fsa/sherpa-onnx — Copyright Xiaomi Corporation and contributors — Apache License 2.0
+ONNX Runtime (native library onnxruntime, shipped with sherpa-onnx)
+  https://github.com/microsoft/onnxruntime — Copyright Microsoft Corporation — MIT License
+espeak-ng (linked into the sherpa-onnx native library, used to turn text into phonemes)
+  https://github.com/espeak-ng/espeak-ng — GNU General Public License v3 or later.
+  Because of this, SayIt itself is released under GPL-3.0-or-later; its source code is at
+  https://github.com/SpicesFire/SayIt
+
+Teacher voices are NOT bundled. A Piper voice (VITS model, tokens and espeak-ng-data) is downloaded only after
+the player agrees, from https://github.com/k2-fsa/sherpa-onnx/releases (tts-models), into
+config/sayitenglish/voices/. Each voice keeps the licence given in its own MODEL_CARD / README file.
+Japanese, Korean, Estonian, Filipino, Esperanto and Uzbek use Supertonic 3 by Supertone Inc.
+(https://huggingface.co/Supertone/supertonic-3), downloaded the same way. Its model is licensed under the
+BigScience OpenRAIL-M License (LICENSE file in the downloaded folder), including its use restrictions.
+
+assets/sayitenglish/pinyin.txt — Mandarin readings (kMandarin) from the Unicode Unihan database.
+assets/sayitenglish/jyutping.txt — Cantonese readings (kCantonese, Jyutping) from the Unicode Unihan database.
+  Copyright Unicode, Inc. Unicode License v3: https://www.unicode.org/license.txt
+
+assets/sayitenglish/ipa_en.txt — English pronunciations derived from the CMU Pronouncing Dictionary
+(https://github.com/cmusphinx/cmudict), converted to IPA.
+
+Copyright (C) 1993-2015 Carnegie Mellon University. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+   The contents of this file are deemed to be source code.
+
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in
+   the documentation and/or other materials provided with the
+   distribution.
+
+This work was supported in part by funding from the Defense Advanced
+Research Projects Agency, the Office of Naval Research and the National
+Science Foundation of the United States of America, and by member
+companies of the Carnegie Mellon Sphinx Speech Consortium. We acknowledge
+the contributions of many volunteers to the expansion and improvement of
+this dictionary.
+
+THIS SOFTWARE IS PROVIDED BY CARNEGIE MELLON UNIVERSITY ``AS IS'' AND
+ANY EXPRESSED OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL CARNEGIE MELLON UNIVERSITY
+NOR ITS EMPLOYEES BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

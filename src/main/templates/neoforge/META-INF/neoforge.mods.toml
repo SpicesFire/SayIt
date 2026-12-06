@@ -1,0 +1,30 @@
+modLoader="javafml"
+loaderVersion="${meta_loader_version}"
+license="${mod_license}"
+issueTrackerURL="https://github.com/SpicesFire/SayIt/issues"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+<% if (minecraft.startsWith("26.")) { %>iconFile="assets/${mod_id}/icon.png"<% } else { %>logoFile="assets/${mod_id}/icon.png"<% } %>
+authors="${mod_authors}"
+displayURL="https://spicesfire.com/sayit/"
+description='''${mod_description}'''
+
+[[mixins]]
+config="${mod_id}.mixins.json"
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="${meta_platform_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${meta_mc_range}"
+    ordering="NONE"
+    side="BOTH"

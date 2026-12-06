@@ -1,0 +1,49 @@
+{
+	"schemaVersion": 1,
+	"id": "${mod_id}",
+	"version": "${mod_version}",
+	"name": "${mod_name}",
+	"description": "${mod_description}",
+	"authors": [
+		"${mod_authors}"
+	],
+	"contact": {
+		"homepage": "https://spicesfire.com/sayit/",
+		"sources": "https://github.com/SpicesFire/SayIt",
+		"issues": "https://github.com/SpicesFire/SayIt/issues"
+	},
+	"license": "${mod_license}",
+	"icon": "assets/${mod_id}/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.spicesfire.sayitenglish.platform.fabric.FabricEntrypoint"
+		],
+		"client": [
+			"com.spicesfire.sayitenglish.platform.fabric.FabricClientEntrypoint"
+		],
+		"modmenu": [
+			"com.spicesfire.sayitenglish.platform.fabric.ModMenuIntegration"
+		]
+	},
+	"mixins": [
+		"${mod_id}.mixins.json"
+	],
+	"depends": {
+		"fabricloader": "${meta_loader_dep}",
+		"minecraft": "${meta_mc_dep}",
+		"java": ">=${java_version}",
+		"fabric-api": "*"
+	},
+	"custom": {
+		"modmenu": {
+			"links": {
+				"modmenu.discord": "https://discord.gg/TM4pNVUktW",
+				"modmenu.curseforge": "https://www.curseforge.com/minecraft/mc-mods/sayit"
+			}
+		}
+	},
+	"suggests": {
+		"modmenu": "*"
+	}
+}

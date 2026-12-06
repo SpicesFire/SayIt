@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": ["minecraft:book", "minecraft:paper", "minecraft:lapis_lazuli"],
+  "result": {"id": "sayitenglish:pocket_dictionary", "count": 1}
+}
