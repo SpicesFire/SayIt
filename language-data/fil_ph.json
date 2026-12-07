@@ -582,5 +582,14 @@
   "sayitenglish.barter.title": "Ano ang gusto mo sa piglin?",
   "sayitenglish.barter.hint": "Pumili, saka sabihin ang pangalan. Ang % ang dagdag na tsansa sa susunod na palitan.",
   "sayitenglish.chat.barter_wish": "Narinig ka ng piglin: %1$s, +%2$s%% tsansa sa susunod na palitan.",
-  "sayitenglish.chat.barter_granted": "Inihagis din sa iyo ng piglin ang %s!"
+  "sayitenglish.chat.barter_granted": "Inihagis din sa iyo ng piglin ang %s!",
+  "sayitenglish.rules.listen_quiz": "Mga tanong sa pakikinig: %s",
+  "sayitenglish.rules.bed_quiz": "Mga tanong bago matulog: %s",
+  "sayitenglish.settings.fade_readings": "Itago ang basa ng kilalang salita: %s",
+  "sayitenglish.desc.listen_quiz": "Ang ilang tanong na may pagpipilian ay pakikinig: sinasabi ng guro ang salita at pipiliin mo ang larawan nito.",
+  "sayitenglish.desc.bed_quiz": "Pag humiga ka sa kama, may tatlong mabilis na tanong tungkol sa mga salita mo.",
+  "sayitenglish.desc.fade_readings": "Nawawala ang linya ng basa sa mga salitang alam mo na (pumasa sa dalawang review). Pindutin nang matagal ang silip na key para makita.",
+  "sayitenglish.quiz.listen": "Alin ang narinig mo?",
+  "sayitenglish.quiz.listen_again": "Pindutin ang %s para marinig ulit",
+  "sayitenglish.quiz.bedtime": "Bago matulog: tatlong mabilis na tanong tungkol sa mga salita mo."
 }

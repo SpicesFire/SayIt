@@ -582,5 +582,14 @@
   "sayitenglish.barter.title": "Что ты хочешь от пиглина?",
   "sayitenglish.barter.hint": "Выбери и назови предмет. % — дополнительный шанс при следующем обмене.",
   "sayitenglish.chat.barter_wish": "Пиглин тебя услышал: %1$s, +%2$s%% шанса при следующем обмене.",
-  "sayitenglish.chat.barter_granted": "Пиглин бросает тебе ещё и %s!"
+  "sayitenglish.chat.barter_granted": "Пиглин бросает тебе ещё и %s!",
+  "sayitenglish.rules.listen_quiz": "Вопросы на слух: %s",
+  "sayitenglish.rules.bed_quiz": "Вопросы перед сном: %s",
+  "sayitenglish.settings.fade_readings": "Скрывать чтение знакомых слов: %s",
+  "sayitenglish.desc.listen_quiz": "Часть вопросов с выбором ответа — на слух: учитель говорит слово, а ты выбираешь картинку.",
+  "sayitenglish.desc.bed_quiz": "Когда ложишься спать, приходят три коротких вопроса о твоих словах.",
+  "sayitenglish.desc.fade_readings": "Строка чтения исчезает у слов, которые ты знаешь (пройдены два повторения). Удерживай клавишу подсказки, чтобы её увидеть.",
+  "sayitenglish.quiz.listen": "Что ты услышал?",
+  "sayitenglish.quiz.listen_again": "Нажми %s, чтобы услышать снова",
+  "sayitenglish.quiz.bedtime": "Перед сном: три коротких вопроса о твоих словах."
 }

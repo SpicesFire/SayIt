@@ -161,7 +161,7 @@ public final class FabricPlatform implements Platform {
 
 	@Override
 	public void modifyBuiltinLoot(LootModifier listener) {
-		//? if >=26.1 {
+		//? if >=1.21.11 {
 		LootTableEvents.MODIFY.register((key, builder, source, registries) -> {
 			if (source.isBuiltin()) {
 				listener.modify(key.identifier(), builder::withPool);

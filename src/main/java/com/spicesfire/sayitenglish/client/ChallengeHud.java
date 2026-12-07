@@ -101,7 +101,7 @@ public final class ChallengeHud {
 		String small = sameLanguage ? "" : p.nativeText();
 		// how it is read, for scripts that are not Latin (pinyin / Russian in Latin letters); hidden with the word
 		String reading = reveal ? Romanizer.of(p.target(), Words.learning().code()) : null;
-		if (reading == null) {
+		if (reading == null || Words.readingFaded(c.subject())) {
 			reading = "";
 		}
 		float bigScale = sentence ? 1.0f : 1.5f;
@@ -127,7 +127,17 @@ public final class ChallengeHud {
 		int w = Math.min(screenW - 16, Math.max(Math.max(200, textW + 44),
 				30 + font.width(label) + 12 + font.width(listen) + 6 + font.width(secs) + 6));
 		java.util.List<String> quiz = ChallengeSession.quiz;
-		if (quiz != null) {
+		java.util.List<net.minecraft.world.item.ItemStack> pictures = ChallengeSession.quizItems;
+		if (quiz != null && pictures != null) {
+			// 1.3.8: a listening question: the word is only heard, the answers are pictures
+			big = "♪ ?";
+			small = I18n.get("sayitenglish.quiz.listen_again", SayItClient.listenKeyName());
+			reading = "";
+			label = I18n.get("sayitenglish.quiz.listen")
+					.toUpperCase(java.util.Locale.forLanguageTag(mc.getLanguageManager().getSelected().replace('_', '-')));
+			textW = Math.max(font.width(small), pictures.size() * 34);
+			w = Math.min(screenW - 16, Math.max(w, textW + 44));
+		} else if (quiz != null) {
 			// a multiple-choice question: the answer must not be shown, only what it means
 			big = sameLanguage ? "?" : p.nativeText();
 			small = "";
@@ -142,9 +152,9 @@ public final class ChallengeHud {
 		// the header line ("WHICH ONE IS IT IN GERMAN" can be longer than "SAY IT IN GERMAN"): room for it all
 		w = Math.min(screenW - 16, Math.max(w, 30 + font.width(label) + 12
 				+ (reveal ? font.width(listen) + 6 : 0) + font.width(secs) + 6));
-		boolean quizReadings = quiz != null && quiz.stream().anyMatch(o -> !Words.reading(o).isEmpty());
+		boolean quizReadings = quiz != null && pictures == null && quiz.stream().anyMatch(o -> !Words.reading(o).isEmpty());
 		int h = 50 + (small.isEmpty() ? 0 : 10) + (reading.isEmpty() ? 0 : 11)
-				+ (quiz == null ? 0 : quiz.size() * (quizReadings ? 20 : 10));
+				+ (quiz == null ? 0 : pictures != null ? 20 : quiz.size() * (quizReadings ? 20 : 10));
 		// where the player wants it (Settings › Panel: a preset, or dragged anywhere)
 		int screenH = mc.getWindow().getGuiScaledHeight();
 		int[] spot = HudLayout.panel(Config.get(), screenW, screenH, w, h);
@@ -153,7 +163,7 @@ public final class ChallengeHud {
 
 		ClientCompat.fill(g, x, y, x + w, y + h, PANEL);
 		ClientCompat.fill(g, x, y, x + 2, y + h, GOLD);
-		if (!p.icon().isEmpty()) {
+		if (!p.icon().isEmpty() && pictures == null) {
 			ClientCompat.item(g, p.icon(), x + 8, y + 14);
 		}
 		int tx = x + 30;
@@ -198,7 +208,13 @@ public final class ChallengeHud {
 			ClientCompat.text(g, font, small, tx, line, GRAY);
 			line += 11;
 		}
-		if (quiz != null) {
+		if (quiz != null && pictures != null) {
+			for (int i = 0; i < pictures.size(); i++) {
+				ClientCompat.text(g, font, (i + 1) + ".", tx + i * 34, line + 5, 0xFFFFFFFF);
+				ClientCompat.item(g, pictures.get(i), tx + i * 34 + 12, line);
+			}
+			line += 20;
+		} else if (quiz != null) {
 			for (int i = 0; i < quiz.size(); i++) {
 				ClientCompat.text(g, font, (i + 1) + ". " + quiz.get(i), tx, line, 0xFFFFFFFF);
 				line += 10;

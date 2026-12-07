@@ -18,7 +18,7 @@ public final class Compat {
 	private Compat() {
 	}
 
-	//? if >=26.1 {
+	//? if >=1.21.11 {
 	/** The villager (or wandering trader) this player is trading with right now, or null. */
 	public static net.minecraft.world.entity.npc.villager.AbstractVillager tradingWith(ServerPlayer player) {
 		for (var v : player.level().getEntitiesOfClass(net.minecraft.world.entity.npc.villager.AbstractVillager.class,

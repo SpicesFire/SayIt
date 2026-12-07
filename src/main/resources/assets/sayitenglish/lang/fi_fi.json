@@ -582,5 +582,14 @@
   "sayitenglish.barter.title": "Mitä haluat piglinilta?",
   "sayitenglish.barter.hint": "Valitse ja sano nimi. % on lisämahdollisuus seuraavassa vaihdossa.",
   "sayitenglish.chat.barter_wish": "Piglin kuuli sinut: %1$s, +%2$s%% mahdollisuus seuraavassa vaihdossa.",
-  "sayitenglish.chat.barter_granted": "Piglin heittää sinulle myös %s!"
+  "sayitenglish.chat.barter_granted": "Piglin heittää sinulle myös %s!",
+  "sayitenglish.rules.listen_quiz": "Kuuntelukysymykset: %s",
+  "sayitenglish.rules.bed_quiz": "Kysymykset ennen nukkumista: %s",
+  "sayitenglish.settings.fade_readings": "Piilota tuttujen sanojen lukuohje: %s",
+  "sayitenglish.desc.listen_quiz": "Osa monivalintakysymyksistä on kuuntelukysymyksiä: opettaja sanoo sanan ja sinä valitset kuvan.",
+  "sayitenglish.desc.bed_quiz": "Kun menet nukkumaan, tulee kolme nopeaa kysymystä sanoistasi.",
+  "sayitenglish.desc.fade_readings": "Lukurivi katoaa sanoista, jotka osaat (kaksi kertausta läpäisty). Pidä kurkistusnäppäintä pohjassa nähdäksesi sen.",
+  "sayitenglish.quiz.listen": "Minkä kuulit?",
+  "sayitenglish.quiz.listen_again": "Paina %s kuullaksesi uudelleen",
+  "sayitenglish.quiz.bedtime": "Ennen nukkumista: kolme nopeaa kysymystä sanoistasi."
 }

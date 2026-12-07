@@ -582,5 +582,14 @@
   "sayitenglish.barter.title": "ピグリンに何がほしい？",
   "sayitenglish.barter.hint": "1つ選んで名前を言おう。%は次の物々交換での追加確率。",
   "sayitenglish.chat.barter_wish": "ピグリンが聞いた：%1$s、次の物々交換で+%2$s%%。",
-  "sayitenglish.chat.barter_granted": "ピグリンが%sも投げてくれた！"
+  "sayitenglish.chat.barter_granted": "ピグリンが%sも投げてくれた！",
+  "sayitenglish.rules.listen_quiz": "リスニング問題: %s",
+  "sayitenglish.rules.bed_quiz": "寝る前の問題: %s",
+  "sayitenglish.settings.fade_readings": "覚えた単語の読みを隠す: %s",
+  "sayitenglish.desc.listen_quiz": "選択問題の一部がリスニングになります。先生が単語を言うので、その絵を選びます。",
+  "sayitenglish.desc.bed_quiz": "ベッドに入ると、覚えた単語について短い問題が3つ出ます。",
+  "sayitenglish.desc.fade_readings": "覚えた単語（復習を2回クリア）では読みの行が消えます。のぞきキーを押している間は表示されます。",
+  "sayitenglish.quiz.listen": "どれが聞こえた？",
+  "sayitenglish.quiz.listen_again": "%s でもう一度聞く",
+  "sayitenglish.quiz.bedtime": "寝る前に：覚えた単語の短い問題を3つ。"
 }

@@ -580,5 +580,14 @@
   "sayitenglish.barter.title": "O que você quer do piglin?",
   "sayitenglish.barter.hint": "Escolha um e diga o nome. A % é a chance extra na próxima troca.",
   "sayitenglish.chat.barter_wish": "O piglin te ouviu: %1$s, +%2$s%% de chance na próxima troca.",
-  "sayitenglish.chat.barter_granted": "O piglin também te joga %s!"
+  "sayitenglish.chat.barter_granted": "O piglin também te joga %s!",
+  "sayitenglish.rules.listen_quiz": "Perguntas de escuta: %s",
+  "sayitenglish.rules.bed_quiz": "Perguntas antes de dormir: %s",
+  "sayitenglish.settings.fade_readings": "Ocultar leitura de palavras conhecidas: %s",
+  "sayitenglish.desc.listen_quiz": "Algumas perguntas de múltipla escolha são de escuta: o professor diz a palavra e você escolhe a imagem.",
+  "sayitenglish.desc.bed_quiz": "Ao ir para a cama, chegam três perguntas rápidas sobre suas palavras.",
+  "sayitenglish.desc.fade_readings": "A linha de leitura some nas palavras que você já sabe (duas revisões aprovadas). Segure a tecla de espiar para vê-la.",
+  "sayitenglish.quiz.listen": "Qual você ouviu?",
+  "sayitenglish.quiz.listen_again": "Aperte %s para ouvir de novo",
+  "sayitenglish.quiz.bedtime": "Antes de dormir: três perguntas rápidas sobre suas palavras."
 }

@@ -580,5 +580,14 @@
   "sayitenglish.barter.title": "Wat wil je van de piglin?",
   "sayitenglish.barter.hint": "Kies er een en zeg de naam. Het % is de extra kans bij de volgende ruil.",
   "sayitenglish.chat.barter_wish": "De piglin hoorde je: %1$s, +%2$s%% kans bij de volgende ruil.",
-  "sayitenglish.chat.barter_granted": "De piglin gooit je ook %s toe!"
+  "sayitenglish.chat.barter_granted": "De piglin gooit je ook %s toe!",
+  "sayitenglish.rules.listen_quiz": "Luistervragen: %s",
+  "sayitenglish.rules.bed_quiz": "Vragen voor het slapen: %s",
+  "sayitenglish.settings.fade_readings": "Uitspraakregel bij bekende woorden verbergen: %s",
+  "sayitenglish.desc.listen_quiz": "Sommige meerkeuzevragen zijn luistervragen: de leraar zegt het woord en jij kiest het plaatje.",
+  "sayitenglish.desc.bed_quiz": "Als je naar bed gaat, komen er drie korte vragen over je woorden.",
+  "sayitenglish.desc.fade_readings": "De uitspraakregel verdwijnt bij woorden die je kent (twee herhalingen gehaald). Houd de spiektoets ingedrukt om hem te zien.",
+  "sayitenglish.quiz.listen": "Welke hoorde je?",
+  "sayitenglish.quiz.listen_again": "Druk op %s om het nog eens te horen",
+  "sayitenglish.quiz.bedtime": "Voor het slapen: drie korte vragen over je woorden."
 }

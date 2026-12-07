@@ -117,6 +117,8 @@ public final class ChallengeSession {
 	public static int lost;
 	/** The four answers of a multiple-choice question (null = a normal, spoken challenge). */
 	public static List<String> quiz;
+	/** 1.3.8: a listening question: the pictures of the four answers (same order as {@link #quiz}); null otherwise. */
+	public static List<net.minecraft.world.item.ItemStack> quizItems;
 	/** The quiz screen opened once by itself (after that only the type key opens it again). */
 	public static boolean quizShown;
 	private static volatile boolean answered;
@@ -178,6 +180,22 @@ public final class ChallengeSession {
 		answered = false;
 		quizShown = false;
 		quiz = Words.quizKind(c.kind()) ? Words.quizOptions(c, prompt) : null;
+		quizItems = null;
+		// 1.3.8: every other multiple-choice question is a listening one: the word is said, the answer is a picture
+		if (quiz != null && Config.get().listenQuiz && !Words.gameIsTarget() && RANDOM.nextBoolean()) {
+			List<String> ids = Words.listenOptions(c, prompt);
+			if (ids != null) {
+				List<String> names = new ArrayList<>();
+				List<net.minecraft.world.item.ItemStack> stacks = new ArrayList<>();
+				for (String id : ids) {
+					names.add(id.equals(c.subject()) ? prompt.target() : Words.inTarget(com.spicesfire.sayitenglish.ChallengeManager.item(id)));
+					stacks.add(new net.minecraft.world.item.ItemStack(com.spicesfire.sayitenglish.ChallengeManager.item(id)));
+				}
+				quiz = names;
+				quizItems = stacks;
+				Speaker.say(prompt.target(), language);
+			}
+		}
 		tryListen();
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.player != null) {
@@ -354,6 +372,38 @@ public final class ChallengeSession {
 		ClientPlatform.I.sendToServer(new Packets.Practice(1, ""));
 	}
 
+	/** 1.3.8: questions still to ask after the player went to bed (0 = none). */
+	private static int bedLeft;
+	private static boolean wasSleeping;
+	/** No new bedtime question before this (ms): the server needs a moment to start the last one. */
+	private static long bedNext;
+
+	/**
+	 * 1.3.8: going to bed asks three quick multiple-choice questions about learned words, one after the other
+	 * (they go on after the night is skipped). Off in Settings › Rules, never while paused.
+	 */
+	public static void bedQuiz(Minecraft mc) {
+		boolean sleeping = mc.player != null && mc.player.isSleeping();
+		if (sleeping && !wasSleeping && Config.get().bedQuiz && synced && !askLanguage && !words.isEmpty()
+				&& !Config.get().paused) {
+			bedLeft = 3;
+			bedNext = 0;
+			SayItClient.message(net.minecraft.network.chat.Component.translatable("sayitenglish.quiz.bedtime")
+					.withStyle(net.minecraft.ChatFormatting.AQUA), false);
+		}
+		wasSleeping = sleeping;
+		long now = System.currentTimeMillis();
+		if (bedLeft <= 0 || current != null || banner != null || now < bedNext || mc.player == null) {
+			return;
+		}
+		if (ClientCompat.currentScreen(mc) != null && !(ClientCompat.currentScreen(mc) instanceof net.minecraft.client.gui.screens.InBedChatScreen)) {
+			return;
+		}
+		bedLeft--;
+		bedNext = now + 3000;
+		ClientPlatform.I.sendToServer(new Packets.Practice(1, ""));
+	}
+
 	public static void answer(int index) {
 		if (current == null || quiz == null || index < 0 || index >= quiz.size() || answered) {
 			return;
@@ -504,6 +554,7 @@ public final class ChallengeSession {
 		current = null;
 		prompt = null;
 		quiz = null;
+		quizItems = null;
 		goHome();
 		if (ClientCompat.currentScreen(mc) instanceof QuizScreen) {
 			ClientCompat.openScreen(mc, null);
@@ -531,6 +582,7 @@ public final class ChallengeSession {
 		current = null;
 		prompt = null;
 		quiz = null;
+		quizItems = null;
 		goHome();
 	}
 

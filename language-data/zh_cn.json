@@ -582,5 +582,14 @@
   "sayitenglish.barter.title": "你想从猪灵那里得到什么？",
   "sayitenglish.barter.hint": "选一个，然后说出名字。百分比是下次交易的额外几率。",
   "sayitenglish.chat.barter_wish": "猪灵听到了：%1$s，下次交易 +%2$s%% 几率。",
-  "sayitenglish.chat.barter_granted": "猪灵还扔给你 %s！"
+  "sayitenglish.chat.barter_granted": "猪灵还扔给你 %s！",
+  "sayitenglish.rules.listen_quiz": "听力题：%s",
+  "sayitenglish.rules.bed_quiz": "睡前问题：%s",
+  "sayitenglish.settings.fade_readings": "隐藏已掌握单词的读音：%s",
+  "sayitenglish.desc.listen_quiz": "部分选择题是听力题：老师说出单词，你选出它的图片。",
+  "sayitenglish.desc.bed_quiz": "上床睡觉时，会出三道关于你单词的小题。",
+  "sayitenglish.desc.fade_readings": "已掌握的单词（通过两次复习）不再显示读音行。按住偷看键可以看到。",
+  "sayitenglish.quiz.listen": "你听到的是哪个？",
+  "sayitenglish.quiz.listen_again": "按 %s 再听一遍",
+  "sayitenglish.quiz.bedtime": "睡前：三道关于你单词的小题。"
 }

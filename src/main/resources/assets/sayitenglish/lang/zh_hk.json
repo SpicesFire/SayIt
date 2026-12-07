@@ -582,5 +582,14 @@
   "sayitenglish.barter.title": "你想喺豬布林度攞咩？",
   "sayitenglish.barter.hint": "揀一樣，然後講出名。百分比係下次交易嘅額外機會。",
   "sayitenglish.chat.barter_wish": "豬布林聽到喇：%1$s，下次交易 +%2$s%% 機會。",
-  "sayitenglish.chat.barter_granted": "豬布林仲掟埋 %s 俾你！"
+  "sayitenglish.chat.barter_granted": "豬布林仲掟埋 %s 俾你！",
+  "sayitenglish.rules.listen_quiz": "聽力題：%s",
+  "sayitenglish.rules.bed_quiz": "瞓前問題：%s",
+  "sayitenglish.settings.fade_readings": "隱藏識咗嘅字嘅讀音：%s",
+  "sayitenglish.desc.listen_quiz": "部分選擇題係聽力題：老師講出個字，你揀返佢嘅圖。",
+  "sayitenglish.desc.bed_quiz": "上床瞓覺嗰陣，會有三條關於你啲字嘅小問題。",
+  "sayitenglish.desc.fade_readings": "識咗嘅字（過咗兩次溫習）唔再顯示讀音行。㩒住偷睇鍵就見到。",
+  "sayitenglish.quiz.listen": "你聽到邊個？",
+  "sayitenglish.quiz.listen_again": "㩒 %s 再聽多次",
+  "sayitenglish.quiz.bedtime": "瞓覺前：三條關於你啲字嘅小問題。"
 }

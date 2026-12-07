@@ -355,6 +355,48 @@ public final class Words {
 	 * player's learned words first, then others from the game, in random order. Not the item itself.
 	 */
 	static List<String> similarWords(String itemId, int count) {
+		List<String> out = new ArrayList<>();
+		for (String id : similarIds(itemId, count)) {
+			out.add(inTarget(ChallengeManager.item(id)));
+		}
+		return out;
+	}
+
+	/** 1.3.8: the reading line is left out for a word the player knows (two reviews passed), unless the peek key is held. */
+	public static boolean readingFaded(String itemId) {
+		return com.spicesfire.sayitenglish.Config.get().fadeReadings && ChallengeSession.mastery(itemId) >= 2 && !SayItClient.peekHeld();
+	}
+
+	/**
+	 * 1.3.8: a listening question: the asked item and three of the same kind whose names sound different, as item ids
+	 * (shuffled). Null when the asked thing is not an item or there are not enough others.
+	 */
+	public static List<String> listenOptions(com.spicesfire.sayitenglish.Packets.Challenge c, Prompt p) {
+		if (!itemKind(c.kind()) || ChallengeManager.item(c.subject()) == null) {
+			return null;
+		}
+		List<String> out = new ArrayList<>();
+		out.add(c.subject());
+		java.util.Set<String> names = new java.util.HashSet<>();
+		names.add(p.target().toLowerCase(Locale.ROOT));
+		for (String id : similarIds(c.subject(), 12)) {
+			if (out.size() >= 4) {
+				break;
+			}
+			String name = inTarget(ChallengeManager.item(id));
+			if (name != null && !name.isBlank() && names.add(name.toLowerCase(Locale.ROOT))) {
+				out.add(id);
+			}
+		}
+		if (out.size() < 4) {
+			return null;
+		}
+		Collections.shuffle(out, RANDOM);
+		return out;
+	}
+
+	/** Ids of items in the same Pocket Dictionary group as this one, learned words first. Not the item itself. */
+	static List<String> similarIds(String itemId, int count) {
 		int group = DictionaryScreen.groupOf(itemId);
 		List<String> learned = new ArrayList<>(ChallengeSession.words);
 		Collections.shuffle(learned, RANDOM);
@@ -377,9 +419,8 @@ public final class Words {
 					|| DictionaryScreen.groupOf(id) != group) {
 				continue;
 			}
-			Item item = ChallengeManager.item(id);
-			if (item != null) {
-				out.add(inTarget(item));
+			if (ChallengeManager.item(id) != null) {
+				out.add(id);
 			}
 		}
 		return out;

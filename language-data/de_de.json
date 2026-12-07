@@ -580,5 +580,14 @@
   "sayitenglish.barter.title": "Was willst du vom Piglin?",
   "sayitenglish.barter.hint": "Wähle etwas und sag seinen Namen. Die % ist die Zusatzchance beim nächsten Tausch.",
   "sayitenglish.chat.barter_wish": "Der Piglin hat dich gehört: %1$s, +%2$s%% Chance beim nächsten Tausch.",
-  "sayitenglish.chat.barter_granted": "Der Piglin wirft dir auch %s zu!"
+  "sayitenglish.chat.barter_granted": "Der Piglin wirft dir auch %s zu!",
+  "sayitenglish.rules.listen_quiz": "Hörfragen: %s",
+  "sayitenglish.rules.bed_quiz": "Fragen vor dem Schlafen: %s",
+  "sayitenglish.settings.fade_readings": "Lesehilfe bei bekannten Wörtern ausblenden: %s",
+  "sayitenglish.desc.listen_quiz": "Manche Multiple-Choice-Fragen sind Hörfragen: Der Lehrer sagt das Wort, du wählst das Bild.",
+  "sayitenglish.desc.bed_quiz": "Wenn du ins Bett gehst, kommen drei kurze Fragen zu deinen Wörtern.",
+  "sayitenglish.desc.fade_readings": "Die Lesezeile verschwindet bei Wörtern, die du kannst (zwei Wiederholungen bestanden). Halte die Spähtaste, um sie zu sehen.",
+  "sayitenglish.quiz.listen": "Was hast du gehört?",
+  "sayitenglish.quiz.listen_again": "%s drücken, um es noch einmal zu hören",
+  "sayitenglish.quiz.bedtime": "Vor dem Schlafen: drei kurze Fragen zu deinen Wörtern."
 }

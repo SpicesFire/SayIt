@@ -57,7 +57,7 @@ public final class Immersion extends Language {
 		}
 	}
 
-	private static boolean held(net.minecraft.client.KeyMapping key) {
+	static boolean held(net.minecraft.client.KeyMapping key) {
 		try {
 			com.mojang.blaze3d.platform.InputConstants.Key k = com.mojang.blaze3d.platform.InputConstants.getKey(key.saveString());
 			if (k.getType() == com.mojang.blaze3d.platform.InputConstants.Type.MOUSE) {

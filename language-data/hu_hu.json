@@ -582,5 +582,14 @@
   "sayitenglish.barter.title": "Mit kérsz a piglintől?",
   "sayitenglish.barter.hint": "Válassz, aztán mondd ki a nevét. A % a plusz esély a következő cserénél.",
   "sayitenglish.chat.barter_wish": "A piglin hallott: %1$s, +%2$s%% esély a következő cserénél.",
-  "sayitenglish.chat.barter_granted": "A piglin %s-t is dob neked!"
+  "sayitenglish.chat.barter_granted": "A piglin %s-t is dob neked!",
+  "sayitenglish.rules.listen_quiz": "Hallás utáni kérdések: %s",
+  "sayitenglish.rules.bed_quiz": "Lefekvés előtti kérdések: %s",
+  "sayitenglish.settings.fade_readings": "Ismert szavak olvasatának elrejtése: %s",
+  "sayitenglish.desc.listen_quiz": "A feleletválasztós kérdések egy része hallás utáni: a tanár kimondja a szót, te kiválasztod a képét.",
+  "sayitenglish.desc.bed_quiz": "Lefekvéskor három gyors kérdés jön a szavaidról.",
+  "sayitenglish.desc.fade_readings": "Az olvasat sora eltűnik a már ismert szavaknál (két ismétlés sikerült). Tartsd lenyomva a kukucskáló gombot, hogy lásd.",
+  "sayitenglish.quiz.listen": "Melyiket hallottad?",
+  "sayitenglish.quiz.listen_again": "Nyomd meg: %s, hogy újra halld",
+  "sayitenglish.quiz.bedtime": "Alvás előtt: három gyors kérdés a szavaidról."
 }

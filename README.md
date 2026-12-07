@@ -57,7 +57,7 @@ Other Minecraft language mods, as of November 2026:
 | | SayIt | LinguaCraft | LanguageCraft | Learn or Die |
 |---|---|---|---|---|
 | Loaders | Fabric, Forge, NeoForge | Fabric | Fabric | Fabric, NeoForge |
-| Minecraft | 1.20.1, 1.21.1, 1.21.10, 26.1.2, 26.2, 26.3 | 1.20.1, 1.21.1, 26.3 | 1.21.1 | 1.21.1, 26.3 |
+| Minecraft | 1.20.1, 1.21.1, 1.21.10, 1.21.11, 26.1.2, 26.2, 26.3 | 1.20.1, 1.21.1, 26.3 | 1.21.1 | 1.21.1, 26.3 |
 | Languages | 24, all in one jar | 23 | 14 | 6, one jar per language |
 | Answer by voice | Yes, offline (Vosk + whisper.cpp), model downloads by itself | Yes, offline (Vosk) | Yes, offline (Vosk), model installed by hand | Optional beta, about 1.5 GB download |
 | Server side | Built in (races, crown, server rules) | With the LinguaCraft Server add-on | Client only | Client only |
@@ -68,15 +68,16 @@ Get the jar for your loader and Minecraft version from the **[latest release](ht
 
 | Loader | Minecraft | Java | File |
 |---|---|---|---|
-| Fabric | 26.3 | 25 | `sayitenglish-fabric-26.3-1.3.7.jar` |
-| Fabric | 26.2 | 25 | `sayitenglish-fabric-26.2-1.3.7.jar` |
-| Fabric | 26.1.2 | 25 | `sayitenglish-fabric-26.1.2-1.3.7.jar` |
-| Fabric | 1.21.10 | 21 | `sayitenglish-fabric-1.21.10-1.3.7.jar` |
-| Fabric | 1.20.1 | 17 | `sayitenglish-fabric-1.20.1-1.3.7.jar` |
-| Forge | 26.3 | 25 | `sayitenglish-forge-26.3-1.3.7.jar` |
-| Forge | 1.20.1 | 17 | `sayitenglish-forge-1.20.1-1.3.7.jar` |
-| NeoForge | 26.3 | 25 | `sayitenglish-neoforge-26.3-1.3.7.jar` |
-| NeoForge | 1.21.1 | 21 | `sayitenglish-neoforge-1.21.1-1.3.7.jar` |
+| Fabric | 26.3 | 25 | `sayitenglish-fabric-26.3-1.3.8.jar` |
+| Fabric | 26.2 | 25 | `sayitenglish-fabric-26.2-1.3.8.jar` |
+| Fabric | 26.1.2 | 25 | `sayitenglish-fabric-26.1.2-1.3.8.jar` |
+| Fabric | 1.21.11 | 21 | `sayitenglish-fabric-1.21.11-1.3.8.jar` |
+| Fabric | 1.21.10 | 21 | `sayitenglish-fabric-1.21.10-1.3.8.jar` |
+| Fabric | 1.20.1 | 17 | `sayitenglish-fabric-1.20.1-1.3.8.jar` |
+| Forge | 26.3 | 25 | `sayitenglish-forge-26.3-1.3.8.jar` |
+| Forge | 1.20.1 | 17 | `sayitenglish-forge-1.20.1-1.3.8.jar` |
+| NeoForge | 26.3 | 25 | `sayitenglish-neoforge-26.3-1.3.8.jar` |
+| NeoForge | 1.21.1 | 21 | `sayitenglish-neoforge-1.21.1-1.3.8.jar` |
 
 SayIt is also waiting for review on CurseForge and Modrinth.
 

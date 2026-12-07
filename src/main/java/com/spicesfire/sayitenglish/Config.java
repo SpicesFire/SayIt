@@ -193,6 +193,12 @@ public final class Config {
 	 * challenges: 0 off, 25 rarely (6-10 min), 50 sometimes (3-5 min), 100 often (1-2 min).
 	 */
 	public int quiz = 50;
+	/** 1.3.8: some multiple-choice questions are listening ones: the teacher says the word, the player picks its picture. */
+	public boolean listenQuiz = true;
+	/** 1.3.8: going to bed asks three quick review questions. */
+	public boolean bedQuiz = true;
+	/** 1.3.8: the reading line under the word fades away once the word is known (two reviews passed); the peek key shows it. */
+	public boolean fadeReadings = true;
 	/** The villager teacher in the corner of the challenge panel, who reacts to your answers. */
 	public boolean teacher = true;
 	/**

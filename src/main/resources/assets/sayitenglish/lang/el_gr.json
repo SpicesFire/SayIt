@@ -580,5 +580,14 @@
   "sayitenglish.barter.title": "Τι θέλεις από το piglin;",
   "sayitenglish.barter.hint": "Διάλεξε και πες το όνομα. Το % είναι η επιπλέον πιθανότητα στην επόμενη ανταλλαγή.",
   "sayitenglish.chat.barter_wish": "Το piglin σε άκουσε: %1$s, +%2$s%% πιθανότητα στην επόμενη ανταλλαγή.",
-  "sayitenglish.chat.barter_granted": "Το piglin σου πετά και %s!"
+  "sayitenglish.chat.barter_granted": "Το piglin σου πετά και %s!",
+  "sayitenglish.rules.listen_quiz": "Ερωτήσεις ακρόασης: %s",
+  "sayitenglish.rules.bed_quiz": "Ερωτήσεις πριν τον ύπνο: %s",
+  "sayitenglish.settings.fade_readings": "Απόκρυψη ανάγνωσης γνωστών λέξεων: %s",
+  "sayitenglish.desc.listen_quiz": "Μερικές ερωτήσεις πολλαπλής επιλογής είναι ακρόασης: ο δάσκαλος λέει τη λέξη και διαλέγεις την εικόνα της.",
+  "sayitenglish.desc.bed_quiz": "Όταν πας για ύπνο, έρχονται τρεις γρήγορες ερωτήσεις για τις λέξεις σου.",
+  "sayitenglish.desc.fade_readings": "Η γραμμή ανάγνωσης χάνεται στις λέξεις που ξέρεις (δύο επαναλήψεις πέτυχαν). Κράτα πατημένο το πλήκτρο ματιάς για να τη δεις.",
+  "sayitenglish.quiz.listen": "Ποιο άκουσες;",
+  "sayitenglish.quiz.listen_again": "Πάτα %s για να το ξανακούσεις",
+  "sayitenglish.quiz.bedtime": "Πριν κοιμηθείς: τρεις γρήγορες ερωτήσεις για τις λέξεις σου."
 }

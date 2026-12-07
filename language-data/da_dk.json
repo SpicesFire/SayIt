@@ -580,5 +580,14 @@
   "sayitenglish.barter.title": "Hvad vil du have af piglinen?",
   "sayitenglish.barter.hint": "Vælg en og sig navnet. % er den ekstra chance ved næste byttehandel.",
   "sayitenglish.chat.barter_wish": "Piglinen hørte dig: %1$s, +%2$s%% chance ved næste byttehandel.",
-  "sayitenglish.chat.barter_granted": "Piglinen kaster også %s til dig!"
+  "sayitenglish.chat.barter_granted": "Piglinen kaster også %s til dig!",
+  "sayitenglish.rules.listen_quiz": "Lyttespørgsmål: %s",
+  "sayitenglish.rules.bed_quiz": "Spørgsmål før søvn: %s",
+  "sayitenglish.settings.fade_readings": "Skjul udtale for kendte ord: %s",
+  "sayitenglish.desc.listen_quiz": "Nogle multiple choice-spørgsmål er lyttespørgsmål: læreren siger ordet, og du vælger billedet.",
+  "sayitenglish.desc.bed_quiz": "Når du går i seng, kommer tre hurtige spørgsmål om dine ord.",
+  "sayitenglish.desc.fade_readings": "Udtalelinjen forsvinder for ord, du kan (to gentagelser bestået). Hold kiggetasten nede for at se den.",
+  "sayitenglish.quiz.listen": "Hvilken hørte du?",
+  "sayitenglish.quiz.listen_again": "Tryk %s for at høre det igen",
+  "sayitenglish.quiz.bedtime": "Før du sover: tre hurtige spørgsmål om dine ord."
 }

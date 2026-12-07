@@ -582,5 +582,14 @@
   "sayitenglish.barter.title": "피글린에게 무엇을 원하나요?",
   "sayitenglish.barter.hint": "하나 고르고 이름을 말하세요. %는 다음 물물교환의 추가 확률입니다.",
   "sayitenglish.chat.barter_wish": "피글린이 들었어요: %1$s, 다음 물물교환에서 +%2$s%%.",
-  "sayitenglish.chat.barter_granted": "피글린이 %s도 던져 줬어요!"
+  "sayitenglish.chat.barter_granted": "피글린이 %s도 던져 줬어요!",
+  "sayitenglish.rules.listen_quiz": "듣기 문제: %s",
+  "sayitenglish.rules.bed_quiz": "자기 전 문제: %s",
+  "sayitenglish.settings.fade_readings": "아는 단어의 읽기 숨기기: %s",
+  "sayitenglish.desc.listen_quiz": "객관식 문제 중 일부는 듣기 문제입니다. 선생님이 단어를 말하면 그림을 고르세요.",
+  "sayitenglish.desc.bed_quiz": "침대에 누우면 배운 단어에 대한 짧은 문제 3개가 나옵니다.",
+  "sayitenglish.desc.fade_readings": "아는 단어(복습 2번 통과)는 읽기 줄이 사라집니다. 엿보기 키를 누르고 있으면 보입니다.",
+  "sayitenglish.quiz.listen": "무엇을 들었나요?",
+  "sayitenglish.quiz.listen_again": "%s 키로 다시 듣기",
+  "sayitenglish.quiz.bedtime": "자기 전에: 배운 단어 짧은 문제 3개."
 }

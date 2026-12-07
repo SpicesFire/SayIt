@@ -181,6 +181,7 @@ public final class SayItClient {
 			}
 		}
 		ChallengeSession.planQuiz(ClientCompat.currentScreen(mc) != null);
+		ChallengeSession.bedQuiz(mc);
 		ChallengeSession.planExam(ClientCompat.currentScreen(mc) != null);
 		for (int i = 0; i < 4; i++) {
 			while (answerKeys[i].consumeClick()) {
@@ -231,7 +232,7 @@ public final class SayItClient {
 		String text = ChallengeSession.lastTarget;
 		if (ChallengeSession.current != null && ChallengeSession.prompt != null) {
 			boolean recall = Config.get().mode.equals("recall") && !Words.gameIsTarget();
-			if (recall && ChallengeSession.remaining() / Math.max(1, ChallengeSession.secondsTotal()) >= 0.5f) {
+			if (recall && ChallengeSession.quizItems == null && ChallengeSession.remaining() / Math.max(1, ChallengeSession.secondsTotal()) >= 0.5f) {
 				// in recall mode the word is still hidden: hearing it would give it away
 				message(net.minecraft.network.chat.Component.translatable("sayitenglish.tts.after_hint"), true);
 				return;
@@ -295,6 +296,11 @@ public final class SayItClient {
 
 	public static String pauseKeyName() {
 		return pauseKey == null ? "B" : pauseKey.getTranslatedKeyMessage().getString();
+	}
+
+	/** Is the peek key held right now (also while a screen is open)? */
+	public static boolean peekHeld() {
+		return peekKey != null && Immersion.held(peekKey);
 	}
 
 	public static String listenKeyName() {

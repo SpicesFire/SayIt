@@ -141,7 +141,7 @@ public final class ClientCompat {
 		try {
 			//? if >=26.3 {
 			com.mojang.blaze3d.Blaze3D.openUri(java.net.URI.create(uri));
-			//?} elif >=26.1 {
+			//?} elif >=1.21.11 {
 			/*net.minecraft.util.Util.getPlatform().openUri(uri);
 			*///?} else {
 			/*net.minecraft.Util.getPlatform().openUri(uri);

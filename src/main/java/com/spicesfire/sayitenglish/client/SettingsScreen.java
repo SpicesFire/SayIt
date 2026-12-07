@@ -193,6 +193,10 @@ public class SettingsScreen extends Screen {
 						() -> c.lookChance = next(Config.LOOK_CHANCES, c.lookChance), "look", true, false));
 				opts.add(new Opt(() -> Component.translatable("sayitenglish.rules.quiz", Component.translatable("sayitenglish.rules.quiz_" + c.quiz)),
 						() -> c.quiz = next(Config.QUIZ, c.quiz), "quiz", false, false));
+				opts.add(new Opt(() -> Component.translatable("sayitenglish.rules.listen_quiz", onOff(c.listenQuiz)),
+						() -> c.listenQuiz = !c.listenQuiz, "listen_quiz", false, false));
+				opts.add(new Opt(() -> Component.translatable("sayitenglish.rules.bed_quiz", onOff(c.bedQuiz)),
+						() -> c.bedQuiz = !c.bedQuiz, "bed_quiz", false, false));
 				opts.add(new Opt(() -> Component.translatable("sayitenglish.rules.random", onOff(c.randomLanguage)),
 						() -> c.randomLanguage = !c.randomLanguage, "random", false, false));
 			}
@@ -231,15 +235,21 @@ public class SettingsScreen extends Screen {
 							() -> c.furiganaKanjiOnly = !c.furiganaKanjiOnly, "ja_kanji_only", false, false));
 					opts.add(new Opt(() -> Component.translatable("sayitenglish.settings.ja_spaces", onOff(c.japaneseSpaces)),
 							() -> c.japaneseSpaces = !c.japaneseSpaces, "ja_spaces", false, false));
+					opts.add(new Opt(() -> Component.translatable("sayitenglish.settings.fade_readings", onOff(c.fadeReadings)),
+							() -> c.fadeReadings = !c.fadeReadings, "fade_readings", false, false));
 				} else if ("zh-TW".equals(ChallengeSession.language)) {
 					opts.add(new Opt(() -> Component.translatable("sayitenglish.settings.readings", onOff(c.readings)),
 							() -> c.readings = !c.readings, "readings", false, false));
 					opts.add(new Opt(() -> Component.translatable("sayitenglish.settings.zh_reading",
 							Component.translatable("sayitenglish.zh_reading." + c.chineseReading)),
 							() -> c.chineseReading = c.chineseReading.equals("zhuyin") ? "pinyin" : "zhuyin", "zh_reading", false, false));
+					opts.add(new Opt(() -> Component.translatable("sayitenglish.settings.fade_readings", onOff(c.fadeReadings)),
+							() -> c.fadeReadings = !c.fadeReadings, "fade_readings", false, false));
 				} else if (List.of("zh", "ko", "ru", "uk", "el", "en", "ar", "yue").contains(ChallengeSession.language)) {
 					opts.add(new Opt(() -> Component.translatable("sayitenglish.settings.readings", onOff(c.readings)),
 							() -> c.readings = !c.readings, "readings", false, false));
+					opts.add(new Opt(() -> Component.translatable("sayitenglish.settings.fade_readings", onOff(c.fadeReadings)),
+							() -> c.fadeReadings = !c.fadeReadings, "fade_readings", false, false));
 					if (List.of("ru", "uk", "el", "ko", "en", "ar", "yue").contains(ChallengeSession.language)) {
 						opts.add(new Opt(() -> Component.translatable("sayitenglish.settings.reading_letters",
 								Component.translatable("sayitenglish.reading_letters." + c.readingLetters)),

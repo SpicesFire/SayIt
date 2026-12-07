@@ -37,7 +37,8 @@ public class QuizScreen extends Screen {
 		int pitch = pitch(options);
 		for (int i = 0; i < options.size(); i++) {
 			int index = i;
-			String label = (i + 1) + ". " + options.get(i);
+			// 1.3.8: a listening question shows only the number; the picture is drawn on the button
+			String label = ChallengeSession.quizItems != null ? (i + 1) + "." : (i + 1) + ". " + options.get(i);
 			this.addRenderableWidget(Button.builder(Component.literal(fit(label, bw - 8)), b -> pick(index))
 					.bounds(x + (i % 2) * (bw + 6), y + (i / 2) * pitch, bw, 20).build());
 		}
@@ -45,7 +46,7 @@ public class QuizScreen extends Screen {
 
 	/** Rows are further apart when the answers come with a reading (furigana, pinyin…) under each button. */
 	private int pitch(List<String> options) {
-		return options.stream().anyMatch(o -> !Words.reading(o).isEmpty()) ? 36 : 24;
+		return ChallengeSession.quizItems == null && options.stream().anyMatch(o -> !Words.reading(o).isEmpty()) ? 36 : 24;
 	}
 
 	/** Long sentences are shortened to the button; the whole text is in the question above anyway. */
@@ -118,12 +119,15 @@ public class QuizScreen extends Screen {
 			return;
 		}
 		int cx = this.width / 2, y = this.height / 2 - 4;
-		if (!p.icon().isEmpty()) {
+		List<net.minecraft.world.item.ItemStack> pictures = ChallengeSession.quizItems;
+		if (!p.icon().isEmpty() && pictures == null) {
 			ClientCompat.item(g, p.icon(), cx - 8, y - 62);
 		}
 		String lang = I18n.get("sayitenglish.lang." + Words.learning().code());
-		ClientCompat.centered(g, this.font, I18n.get("sayitenglish.quiz.which", lang), cx, y - 42, 0xFF8A8A9A);
-		String ask = Words.gameIsTarget() ? "" : p.nativeText();
+		ClientCompat.centered(g, this.font, pictures != null ? I18n.get("sayitenglish.quiz.listen")
+				: I18n.get("sayitenglish.quiz.which", lang), cx, y - 42, 0xFF8A8A9A);
+		String ask = pictures != null ? I18n.get("sayitenglish.quiz.listen_again", SayItClient.listenKeyName())
+				: Words.gameIsTarget() ? "" : p.nativeText();
 		ClientCompat.centered(g, this.font, ask, cx, y - 30, 0xFFFFC94A);
 		float left = ChallengeSession.remaining();
 		ClientCompat.centered(g, this.font, (int) Math.ceil(left) + "s", cx, y - 16, left < 4 ? 0xFFFF5A5A : 0xFFB8B8C8);
@@ -136,6 +140,10 @@ public class QuizScreen extends Screen {
 			int pitch = pitch(options);
 			rows = (options.size() + 1) / 2;
 			for (int i = 0; i < options.size(); i++) {
+				if (pictures != null && i < pictures.size()) {
+					ClientCompat.item(g, pictures.get(i), x + (i % 2) * (bw + 6) + bw / 2 + 10, y + (i / 2) * pitch + 2);
+					continue;
+				}
 				String reading = Words.reading(options.get(i));
 				if (!reading.isEmpty()) {
 					int cxb = x + (i % 2) * (bw + 6) + bw / 2;

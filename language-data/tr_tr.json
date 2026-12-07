@@ -616,5 +616,14 @@
   "sayitenglish.barter.title": "Piglin'den ne istiyorsun?",
   "sayitenglish.barter.hint": "Birini seç, sonra adını söyle. Yüzde, bir sonraki takastaki ek şans.",
   "sayitenglish.chat.barter_wish": "Piglin seni duydu: %1$s, sonraki takasta +%2$s%% şans.",
-  "sayitenglish.chat.barter_granted": "Piglin sana %s da fırlatıyor!"
+  "sayitenglish.chat.barter_granted": "Piglin sana %s da fırlatıyor!",
+  "sayitenglish.rules.listen_quiz": "Dinleme soruları: %s",
+  "sayitenglish.rules.bed_quiz": "Yatmadan önce sorular: %s",
+  "sayitenglish.settings.fade_readings": "Bilinen kelimede okunuşu gizle: %s",
+  "sayitenglish.desc.listen_quiz": "Şıklı soruların bir kısmı dinleme sorusu olur: öğretmen kelimeyi söyler, sen resmini seçersin.",
+  "sayitenglish.desc.bed_quiz": "Yatağa yatınca kelimelerinle ilgili üç kısa soru gelir.",
+  "sayitenglish.desc.fade_readings": "Bildiğin kelimelerde (iki tekrarı geçtiklerinde) okunuş satırı kaybolur. Görmek için bakma tuşunu basılı tut.",
+  "sayitenglish.quiz.listen": "Hangisini duydun?",
+  "sayitenglish.quiz.listen_again": "Tekrar duymak için %s",
+  "sayitenglish.quiz.bedtime": "Uyumadan önce kelimelerinle ilgili üç kısa soru."
 }

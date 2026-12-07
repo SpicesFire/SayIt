@@ -580,5 +580,14 @@
   "sayitenglish.barter.title": "ماذا تريد من البيغلين؟",
   "sayitenglish.barter.hint": "اختر شيئًا ثم قل اسمه. النسبة هي الفرصة الإضافية في المقايضة التالية.",
   "sayitenglish.chat.barter_wish": "سمعك البيغلين: %1$s، +%2$s%% فرصة في المقايضة التالية.",
-  "sayitenglish.chat.barter_granted": "يرمي لك البيغلين %s أيضًا!"
+  "sayitenglish.chat.barter_granted": "يرمي لك البيغلين %s أيضًا!",
+  "sayitenglish.rules.listen_quiz": "أسئلة الاستماع: %s",
+  "sayitenglish.rules.bed_quiz": "أسئلة قبل النوم: %s",
+  "sayitenglish.settings.fade_readings": "إخفاء القراءة للكلمات المعروفة: %s",
+  "sayitenglish.desc.listen_quiz": "بعض أسئلة الاختيار من متعدد للاستماع: يقول المعلم الكلمة وتختار صورتها.",
+  "sayitenglish.desc.bed_quiz": "عند الذهاب إلى السرير تأتي ثلاثة أسئلة سريعة عن كلماتك.",
+  "sayitenglish.desc.fade_readings": "يختفي سطر القراءة للكلمات التي تعرفها (بعد نجاح مراجعتين). اضغط مطولًا على زر اللمحة لتراه.",
+  "sayitenglish.quiz.listen": "أيّها سمعت؟",
+  "sayitenglish.quiz.listen_again": "اضغط %s لتسمعها مرة أخرى",
+  "sayitenglish.quiz.bedtime": "قبل النوم: ثلاثة أسئلة سريعة عن كلماتك."
 }

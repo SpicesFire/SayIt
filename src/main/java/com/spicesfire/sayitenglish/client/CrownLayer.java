@@ -25,7 +25,7 @@ import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.world.entity.EquipmentSlot;
 *///?}
-//? if >=26.1 {
+//? if >=1.21.11 {
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 //?} else {
@@ -112,7 +112,7 @@ public class CrownLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
 		pose.pushPose();
 		getParentModel().getHead().translateAndRotate(pose);
 		place(pose, !state.headEquipment.isEmpty());
-		//? if >=26.1 {
+		//? if >=1.21.11 {
 		collector.submitModelPart(model(), pose, RenderTypes.entityCutout(TEXTURE), light, OverlayTexture.NO_OVERLAY, null);
 		//?} else {
 		/*collector.submitModelPart(model(), pose, RenderType.entityCutoutNoCull(TEXTURE), light, OverlayTexture.NO_OVERLAY, null);
