@@ -113,6 +113,24 @@ public final class Speaker {
 
 	/** Reads with a given voice ("" = the first one of the language): the voice button tries a voice before saving it. */
 	public static void sayWith(String text, String language, boolean slow, String voice) {
+		speak(text, language, slow, voice, false);
+	}
+
+	/** Languages this computer could not read last time, and the ones the player was already told about. */
+	private static final java.util.Set<String> SILENT = java.util.concurrent.ConcurrentHashMap.newKeySet(),
+			TOLD = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+	/** 1.3.9: was there no voice for this language the last time something was read? */
+	public static boolean silent(String language) {
+		return SILENT.contains(language);
+	}
+
+	/** 1.3.9: a question reads its word by itself: "no voice" is told once per language, not at every question. */
+	public static void sayQuestion(String text, String language) {
+		speak(text, language, false, chosen(language), true);
+	}
+
+	private static void speak(String text, String language, boolean slow, String voice, boolean question) {
 		if (text == null || text.isBlank() || speaking) {
 			return;
 		}
@@ -129,6 +147,11 @@ public final class Speaker {
 				quietUntil = System.currentTimeMillis() + 900; // room echo
 			}
 			lastProblem = null;
+			if (result.isEmpty()) {
+				SILENT.remove(language);
+			} else {
+				SILENT.add(language);
+			}
 			if (!result.isEmpty()) {
 				// Cantonese: Piper has no voice, and Windows lists it under its own name (Chinese, Hong Kong)
 				String key = !result.equals("novoice") ? "sayitenglish.tts.failed"
@@ -137,7 +160,13 @@ public final class Speaker {
 				Component note = Component.translatable(key, Component.translatable("sayitenglish.lang." + language));
 				lastProblem = note;
 				Minecraft mc = Minecraft.getInstance();
-				mc.execute(() -> SayItClient.message(note, false));
+				boolean tell = TOLD.add(language) || !question;
+				mc.execute(() -> {
+					if (tell) {
+						SayItClient.message(note, false);
+					}
+					ChallengeSession.noVoice(language);
+				});
 			}
 		}, "sayitenglish-speaker");
 		t.setDaemon(true);

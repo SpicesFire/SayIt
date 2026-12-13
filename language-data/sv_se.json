@@ -589,5 +589,13 @@
   "sayitenglish.desc.fade_readings": "Uttalsraden försvinner för ord du kan (två repetitioner klarade). Håll ned kikknappen för att se den.",
   "sayitenglish.quiz.listen": "Vilken hörde du?",
   "sayitenglish.quiz.listen_again": "Tryck %s för att höra igen",
-  "sayitenglish.quiz.bedtime": "Innan du sover: tre snabba frågor om dina ord."
+  "sayitenglish.quiz.bedtime": "Innan du sover: tre snabba frågor om dina ord.",
+  "sayitenglish.rules.reverse_quiz": "Omvända frågor: %s",
+  "sayitenglish.desc.reverse_quiz": "Vissa flervalsfrågor går åt andra hållet: ordet visas på språket du lär dig och du väljer vad det betyder.",
+  "sayitenglish.rules.quiz_hints": "Ledtråd vid halva tiden: %s",
+  "sayitenglish.desc.quiz_hints": "När halva tiden har gått tas ett fel svar bort från en flervalsfråga.",
+  "sayitenglish.quiz.reverse": "Vad betyder det?",
+  "sayitenglish.chat.combo": "%s rätt i rad! Återhämtning.",
+  "sayitenglish.chat.combo_gold": "%s rätt i rad! Gyllene hjärtan.",
+  "sayitenglish.run.tricky": "Också svåra: %s"
 }

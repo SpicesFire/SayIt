@@ -169,6 +169,8 @@ public final class Config {
 	public boolean joinTips = true;
 	/** Keeping the daily streak gives a little XP every day and a diamond every 7th day. */
 	public boolean streakRewards = true;
+	/** 1.3.9: right answers in a row: regeneration every 5th, golden hearts every 10th. */
+	public boolean comboRewards = true;
 	/** Items that are never asked (registry ids, e.g. "minecraft:dirt"). */
 	public List<String> exempt = new ArrayList<>(List.of("minecraft:air"));
 
@@ -195,6 +197,10 @@ public final class Config {
 	public int quiz = 50;
 	/** 1.3.8: some multiple-choice questions are listening ones: the teacher says the word, the player picks its picture. */
 	public boolean listenQuiz = true;
+	/** 1.3.9: some multiple-choice questions go the other way: the learned word is shown, pick what it means. */
+	public boolean reverseQuiz = true;
+	/** 1.3.9: at half time a multiple-choice question takes one wrong answer away. */
+	public boolean quizHints = true;
 	/** 1.3.8: going to bed asks three quick review questions. */
 	public boolean bedQuiz = true;
 	/** 1.3.8: the reading line under the word fades away once the word is known (two reviews passed); the peek key shows it. */

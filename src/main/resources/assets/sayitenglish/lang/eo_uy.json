@@ -76,5 +76,13 @@
   "sayitenglish.n.11": "dek unu",
   "sayitenglish.n.12": "dek du",
   "sayitenglish.s.holidays.0": "Feliĉajn festojn!",
-  "sayitenglish.s.new_year.0": "Feliĉan novan jaron!"
+  "sayitenglish.s.new_year.0": "Feliĉan novan jaron!",
+  "sayitenglish.rules.reverse_quiz": "Inversaj demandoj: %s",
+  "sayitenglish.desc.reverse_quiz": "Kelkaj plurelektaj demandoj iras inverse: la vorto aperas en la lernata lingvo kaj vi elektas, kion ĝi signifas.",
+  "sayitenglish.rules.quiz_hints": "Helpo je duona tempo: %s",
+  "sayitenglish.desc.quiz_hints": "Kiam duono de la tempo pasis, unu malĝusta respondo de plurelekta demando malaperas.",
+  "sayitenglish.quiz.reverse": "Kion ĝi signifas?",
+  "sayitenglish.chat.combo": "%s ĝustaj sinsekve! Regenerado.",
+  "sayitenglish.chat.combo_gold": "%s ĝustaj sinsekve! Oraj koroj.",
+  "sayitenglish.run.tricky": "Ankaŭ malfacilaj: %s"
 }

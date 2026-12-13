@@ -76,5 +76,13 @@
   "sayitenglish.n.11": "mười một",
   "sayitenglish.n.12": "mười hai",
   "sayitenglish.s.holidays.0": "Chúc mừng ngày lễ!",
-  "sayitenglish.s.new_year.0": "Chúc mừng năm mới!"
+  "sayitenglish.s.new_year.0": "Chúc mừng năm mới!",
+  "sayitenglish.rules.reverse_quiz": "Câu hỏi ngược: %s",
+  "sayitenglish.desc.reverse_quiz": "Một số câu hỏi trắc nghiệm đi theo chiều ngược lại: từ hiện bằng ngôn ngữ bạn học và bạn chọn nghĩa của nó.",
+  "sayitenglish.rules.quiz_hints": "Gợi ý giữa giờ: %s",
+  "sayitenglish.desc.quiz_hints": "Khi hết nửa thời gian, một đáp án sai của câu hỏi trắc nghiệm sẽ bị bỏ đi.",
+  "sayitenglish.quiz.reverse": "Nghĩa là gì?",
+  "sayitenglish.chat.combo": "Đúng %s câu liên tiếp! Hồi phục.",
+  "sayitenglish.chat.combo_gold": "Đúng %s câu liên tiếp! Tim vàng.",
+  "sayitenglish.run.tricky": "Cũng khó: %s"
 }

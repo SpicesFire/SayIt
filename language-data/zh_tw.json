@@ -591,5 +591,13 @@
   "sayitenglish.desc.fade_readings": "已熟悉的單字（通過兩次複習）不再顯示讀音行。按住偷看鍵可以看到。",
   "sayitenglish.quiz.listen": "你聽到的是哪一個？",
   "sayitenglish.quiz.listen_again": "按 %s 再聽一次",
-  "sayitenglish.quiz.bedtime": "睡前：三題關於你單字的小題目。"
+  "sayitenglish.quiz.bedtime": "睡前：三題關於你單字的小題目。",
+  "sayitenglish.rules.reverse_quiz": "反向題: %s",
+  "sayitenglish.desc.reverse_quiz": "部分選擇題會反過來問：顯示所學語言的單字，你來選它的意思。",
+  "sayitenglish.rules.quiz_hints": "半程提示: %s",
+  "sayitenglish.desc.quiz_hints": "時間過半時，選擇題會刪去一個錯誤答案。",
+  "sayitenglish.quiz.reverse": "這是什麼意思？",
+  "sayitenglish.chat.combo": "連續答對 %s 題！生命恢復。",
+  "sayitenglish.chat.combo_gold": "連續答對 %s 題！金色愛心。",
+  "sayitenglish.run.tricky": "其他難詞: %s"
 }

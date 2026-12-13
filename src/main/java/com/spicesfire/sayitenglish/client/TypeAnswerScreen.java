@@ -52,7 +52,7 @@ public class TypeAnswerScreen extends Screen {
 	@Override
 	//? if >=1.21.9 {
 	public boolean keyPressed(KeyEvent e) {
-		if (e.key() == 257 || e.key() == 335) { // Enter / keypad Enter
+		if (e.key() == com.mojang.blaze3d.platform.InputConstants.KEY_RETURN || e.key() == com.mojang.blaze3d.platform.InputConstants.KEY_NUMPADENTER) { // Enter / keypad Enter
 			submit();
 			return true;
 		}
@@ -60,7 +60,7 @@ public class TypeAnswerScreen extends Screen {
 	}
 	//?} else {
 	/*public boolean keyPressed(int key, int scan, int mods) {
-		if (key == 257 || key == 335) {
+		if (key == com.mojang.blaze3d.platform.InputConstants.KEY_RETURN || key == com.mojang.blaze3d.platform.InputConstants.KEY_NUMPADENTER) {
 			submit();
 			return true;
 		}
@@ -85,7 +85,12 @@ public class TypeAnswerScreen extends Screen {
 	}
 
 	@Override
-	//? if >=26.1 {
+	//? if >=26.4 {
+	/*public void extractRenderState(GuiGraphicsExtractor g) {
+		super.extractRenderState(g);
+		int mouseX = g.mouseX(), mouseY = g.mouseY();
+		float partialTick = g.partialTicks();
+	*///?} elif >=26.1 {
 	public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
 		super.extractRenderState(g, mouseX, mouseY, partialTick);
 	//?} elif >=1.20.2 {

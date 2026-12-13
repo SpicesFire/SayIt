@@ -589,5 +589,13 @@
   "sayitenglish.desc.fade_readings": "Uttalelinjen forsvinner for ord du kan (to repetisjoner bestått). Hold titte-tasten nede for å se den.",
   "sayitenglish.quiz.listen": "Hvilken hørte du?",
   "sayitenglish.quiz.listen_again": "Trykk %s for å høre det igjen",
-  "sayitenglish.quiz.bedtime": "Før du sovner: tre raske spørsmål om ordene dine."
+  "sayitenglish.quiz.bedtime": "Før du sovner: tre raske spørsmål om ordene dine.",
+  "sayitenglish.rules.reverse_quiz": "Omvendte spørsmål: %s",
+  "sayitenglish.desc.reverse_quiz": "Noen flervalgsspørsmål går andre veien: ordet står på språket du lærer, og du velger hva det betyr.",
+  "sayitenglish.rules.quiz_hints": "Hint ved halv tid: %s",
+  "sayitenglish.desc.quiz_hints": "Når halve tiden har gått, fjernes ett feil svar i et flervalgsspørsmål.",
+  "sayitenglish.quiz.reverse": "Hva betyr det?",
+  "sayitenglish.chat.combo": "%s riktige på rad! Regenerering.",
+  "sayitenglish.chat.combo_gold": "%s riktige på rad! Gylne hjerter.",
+  "sayitenglish.run.tricky": "Også vanskelige: %s"
 }

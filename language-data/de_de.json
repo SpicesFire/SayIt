@@ -589,5 +589,13 @@
   "sayitenglish.desc.fade_readings": "Die Lesezeile verschwindet bei Wörtern, die du kannst (zwei Wiederholungen bestanden). Halte die Spähtaste, um sie zu sehen.",
   "sayitenglish.quiz.listen": "Was hast du gehört?",
   "sayitenglish.quiz.listen_again": "%s drücken, um es noch einmal zu hören",
-  "sayitenglish.quiz.bedtime": "Vor dem Schlafen: drei kurze Fragen zu deinen Wörtern."
+  "sayitenglish.quiz.bedtime": "Vor dem Schlafen: drei kurze Fragen zu deinen Wörtern.",
+  "sayitenglish.rules.reverse_quiz": "Umgekehrte Fragen: %s",
+  "sayitenglish.desc.reverse_quiz": "Manche Multiple-Choice-Fragen gehen andersherum: Das Wort steht in der Lernsprache und du wählst, was es bedeutet.",
+  "sayitenglish.rules.quiz_hints": "Tipp nach halber Zeit: %s",
+  "sayitenglish.desc.quiz_hints": "Ist die Hälfte der Zeit um, wird bei einer Multiple-Choice-Frage eine falsche Antwort entfernt.",
+  "sayitenglish.quiz.reverse": "Was bedeutet das?",
+  "sayitenglish.chat.combo": "%s richtig in Folge! Regeneration.",
+  "sayitenglish.chat.combo_gold": "%s richtig in Folge! Goldene Herzen.",
+  "sayitenglish.run.tricky": "Auch schwer: %s"
 }

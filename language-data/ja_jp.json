@@ -591,5 +591,13 @@
   "sayitenglish.desc.fade_readings": "覚えた単語（復習を2回クリア）では読みの行が消えます。のぞきキーを押している間は表示されます。",
   "sayitenglish.quiz.listen": "どれが聞こえた？",
   "sayitenglish.quiz.listen_again": "%s でもう一度聞く",
-  "sayitenglish.quiz.bedtime": "寝る前に：覚えた単語の短い問題を3つ。"
+  "sayitenglish.quiz.bedtime": "寝る前に：覚えた単語の短い問題を3つ。",
+  "sayitenglish.rules.reverse_quiz": "逆向きの問題: %s",
+  "sayitenglish.desc.reverse_quiz": "選択問題の一部が逆向きになります：学んでいる言語の単語が表示され、その意味を選びます。",
+  "sayitenglish.rules.quiz_hints": "半分の時間でヒント: %s",
+  "sayitenglish.desc.quiz_hints": "時間が半分過ぎると、選択問題の間違った答えが1つ消えます。",
+  "sayitenglish.quiz.reverse": "どういう意味？",
+  "sayitenglish.chat.combo": "%s問連続正解！再生。",
+  "sayitenglish.chat.combo_gold": "%s問連続正解！金のハート。",
+  "sayitenglish.run.tricky": "ほかの苦手: %s"
 }

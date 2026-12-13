@@ -591,5 +591,13 @@
   "sayitenglish.desc.fade_readings": "아는 단어(복습 2번 통과)는 읽기 줄이 사라집니다. 엿보기 키를 누르고 있으면 보입니다.",
   "sayitenglish.quiz.listen": "무엇을 들었나요?",
   "sayitenglish.quiz.listen_again": "%s 키로 다시 듣기",
-  "sayitenglish.quiz.bedtime": "자기 전에: 배운 단어 짧은 문제 3개."
+  "sayitenglish.quiz.bedtime": "자기 전에: 배운 단어 짧은 문제 3개.",
+  "sayitenglish.rules.reverse_quiz": "거꾸로 문제: %s",
+  "sayitenglish.desc.reverse_quiz": "객관식 문제 일부가 거꾸로 나옵니다: 배우는 언어로 단어가 나오고, 그 뜻을 고릅니다.",
+  "sayitenglish.rules.quiz_hints": "절반 시간 힌트: %s",
+  "sayitenglish.desc.quiz_hints": "시간이 절반 지나면 객관식 문제의 오답 하나가 사라집니다.",
+  "sayitenglish.quiz.reverse": "무슨 뜻일까요?",
+  "sayitenglish.chat.combo": "%s개 연속 정답! 재생.",
+  "sayitenglish.chat.combo_gold": "%s개 연속 정답! 황금 하트.",
+  "sayitenglish.run.tricky": "이것도 어려움: %s"
 }

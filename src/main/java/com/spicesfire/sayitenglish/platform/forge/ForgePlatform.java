@@ -146,7 +146,7 @@ public final class ForgePlatform implements Platform {
 	^///?}
 
 	//? if >=26 {
-	private static BusGroup modEventBus() {
+	static BusGroup modEventBus() {
 	//?} else {
 	/^static IEventBus modEventBus() {
 	^///?}

@@ -76,5 +76,13 @@
   "sayitenglish.n.11": "oʻn bir",
   "sayitenglish.n.12": "oʻn ikki",
   "sayitenglish.s.holidays.0": "Bayramingiz bilan!",
-  "sayitenglish.s.new_year.0": "Yangi yilingiz bilan!"
+  "sayitenglish.s.new_year.0": "Yangi yilingiz bilan!",
+  "sayitenglish.rules.reverse_quiz": "Teskari savollar: %s",
+  "sayitenglish.desc.reverse_quiz": "Ayrim test savollari teskari beriladi: so'z o'rganayotgan tilingda ko'rsatiladi va sen uning ma'nosini tanlaysan.",
+  "sayitenglish.rules.quiz_hints": "Yarim vaqtda maslahat: %s",
+  "sayitenglish.desc.quiz_hints": "Vaqtning yarmi o'tganda test savolidagi bitta noto'g'ri javob olib tashlanadi.",
+  "sayitenglish.quiz.reverse": "Bu nimani anglatadi?",
+  "sayitenglish.chat.combo": "Ketma-ket %s to'g'ri! Tiklanish.",
+  "sayitenglish.chat.combo_gold": "Ketma-ket %s to'g'ri! Oltin yuraklar.",
+  "sayitenglish.run.tricky": "Yana qiyinlari: %s"
 }

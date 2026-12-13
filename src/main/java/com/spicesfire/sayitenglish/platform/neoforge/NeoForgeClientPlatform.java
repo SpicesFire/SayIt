@@ -24,7 +24,11 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+//? if >=26.4 {
+/^import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
+^///?} else {
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+//?}
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.NeoForge;
@@ -48,9 +52,17 @@ public final class NeoForgeClientPlatform implements ClientPlatform {
 
 	private record RendererEntry<T extends Entity>(Supplier<? extends EntityType<? extends T>> type,
 			EntityRendererProvider<T> factory) {
+		//? if >=26.4 {
+		/^// 26.4: entity renderers are a client registry, keyed like the entity type
+		void register(net.neoforged.neoforge.registries.RegisterEvent event) {
+			event.register(net.minecraft.client.core.registries.ClientRegistries.ENTITY_RENDERER,
+					net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type.get()), () -> factory);
+		}
+		^///?} else {
 		void register(EntityRenderersEvent.RegisterRenderers event) {
 			event.registerEntityRenderer(type.get(), factory);
 		}
+		//?}
 	}
 
 	private record HudLayer(Identifier name, HudRenderer renderer) {
@@ -65,10 +77,16 @@ public final class NeoForgeClientPlatform implements ClientPlatform {
 	/^* Called from the entrypoint (client only), BEFORE {@code SayItClient.init()}. ^/
 	static void bootstrap(IEventBus modBus, ModContainer modContainer) {
 		container = modContainer;
+		//? if >=26.4 {
+		/^modBus.addListener(net.neoforged.neoforge.registries.RegisterEvent.class, event -> RENDERERS.forEach(c -> c.register(event)));
+		modBus.addListener(RegisterHudLayersEvent.class,
+				event -> LAYERS.forEach(k -> event.registerAboveAll(k.name(), g -> k.renderer().draw(g, g.deltaTracker()))));
+		^///?} else {
 		modBus.addListener(EntityRenderersEvent.RegisterRenderers.class, event -> RENDERERS.forEach(c -> c.register(event)));
 		// registerAboveAll puts the next one on top: registration order = draw order (like Fabric addLast).
 		modBus.addListener(RegisterGuiLayersEvent.class,
 				event -> LAYERS.forEach(k -> event.registerAboveAll(k.name(), k.renderer()::draw)));
+		//?}
 		modBus.addListener(RegisterKeyMappingsEvent.class, event -> KEY_MAPPINGS.forEach(event::register));
 		modBus.addListener(EntityRenderersEvent.AddLayers.class, NeoForgeClientPlatform::addPlayerLayers);
 		//? if >=26 {

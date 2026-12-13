@@ -6,8 +6,8 @@
 
 SayIt is a free Minecraft Java Edition mod that turns everyday gameplay into language practice. Every new item you get shows its name in the language you're learning, and you say it into your microphone to keep it. Speech recognition runs **offline on your own PC**, pronunciation is scored, words come back for spaced review, and a villager teacher helps when you get stuck.
 
-- **24 languages:** English, Mandarin Chinese, Japanese, Korean, German, Spanish, French, Italian, Portuguese, Polish, Russian, Ukrainian, Turkish, Norwegian, Hungarian, Swedish, Finnish, Dutch, Danish, Greek, Filipino, Traditional Chinese, Arabic and Cantonese.
-- **Fabric, Forge and NeoForge**, Minecraft 1.20.1 to 26.3, in one mod.
+- **32 languages:** English, Mandarin Chinese, Japanese, Korean, German, Spanish, French, Italian, Portuguese, Polish, Russian, Ukrainian, Turkish, Norwegian, Hungarian, Swedish, Finnish, Dutch, Danish, Greek, Filipino, Traditional Chinese, Arabic, Cantonese, Czech, Vietnamese, Catalan, Esperanto, Hindi, Kazakh, Uzbek and Estonian.
+- **Fabric, Forge and NeoForge**, Minecraft 1.20.1 to 26.4, in one mod.
 - **Free.** No account, no subscription.
 
 **Website, downloads and FAQ: https://spicesfire.com/sayit/** · **Discord: https://discord.gg/TM4pNVUktW**
@@ -39,6 +39,11 @@ SayIt is a free Minecraft Java Edition mod that turns everyday gameplay into lan
 - Answer time from 8 to 30 seconds, or no timer with 3 tries. Pause any time with `B`.
 - Daily streak with rewards, 10 advancements.
 
+**New in 1.3.9**
+- Minecraft 26.4 for Fabric, Forge and NeoForge.
+- Reverse questions: see and hear the word in the language you're learning, pick what it means. Halfway through, one wrong answer is taken away.
+- Every 5th right answer in a row gives a short regeneration, every 10th two golden hearts.
+
 **New in 1.2.0**
 - Talk to villagers: say what a villager sells and that trade is about 30% cheaper for a day.
 - Bestiary, daily goals, mastery levels (New to ★ Master) and a talking teacher.
@@ -52,13 +57,13 @@ SayIt is a free Minecraft Java Edition mod that turns everyday gameplay into lan
 
 ## How SayIt compares
 
-Other Minecraft language mods, as of November 2026:
+Other Minecraft language mods, as of December 2026:
 
 | | SayIt | LinguaCraft | LanguageCraft | Learn or Die |
 |---|---|---|---|---|
 | Loaders | Fabric, Forge, NeoForge | Fabric | Fabric | Fabric, NeoForge |
-| Minecraft | 1.20.1, 1.21.1, 1.21.10, 1.21.11, 26.1.2, 26.2, 26.3 | 1.20.1, 1.21.1, 26.3 | 1.21.1 | 1.21.1, 26.3 |
-| Languages | 24, all in one jar | 23 | 14 | 6, one jar per language |
+| Minecraft | 1.20.1, 1.21.1, 1.21.10, 1.21.11, 26.1.2, 26.2, 26.3, 26.4 | 1.20.1, 1.21.1, 26.3 | 1.21.1 | 1.21.1, 26.3 |
+| Languages | 32, all in one jar | 23 (51 in its 1.3.0 pre-release) | 14 | 8, one jar per language |
 | Answer by voice | Yes, offline (Vosk + whisper.cpp), model downloads by itself | Yes, offline (Vosk) | Yes, offline (Vosk), model installed by hand | Optional beta, about 1.5 GB download |
 | Server side | Built in (races, crown, server rules) | With the LinguaCraft Server add-on | Client only | Client only |
 
@@ -68,18 +73,21 @@ Get the jar for your loader and Minecraft version from the **[latest release](ht
 
 | Loader | Minecraft | Java | File |
 |---|---|---|---|
-| Fabric | 26.3 | 25 | `sayitenglish-fabric-26.3-1.3.8.jar` |
-| Fabric | 26.2 | 25 | `sayitenglish-fabric-26.2-1.3.8.jar` |
-| Fabric | 26.1.2 | 25 | `sayitenglish-fabric-26.1.2-1.3.8.jar` |
-| Fabric | 1.21.11 | 21 | `sayitenglish-fabric-1.21.11-1.3.8.jar` |
-| Fabric | 1.21.10 | 21 | `sayitenglish-fabric-1.21.10-1.3.8.jar` |
-| Fabric | 1.20.1 | 17 | `sayitenglish-fabric-1.20.1-1.3.8.jar` |
-| Forge | 26.3 | 25 | `sayitenglish-forge-26.3-1.3.8.jar` |
-| Forge | 1.20.1 | 17 | `sayitenglish-forge-1.20.1-1.3.8.jar` |
-| NeoForge | 26.3 | 25 | `sayitenglish-neoforge-26.3-1.3.8.jar` |
-| NeoForge | 1.21.1 | 21 | `sayitenglish-neoforge-1.21.1-1.3.8.jar` |
+| Fabric | 26.4 | 25 | `sayitenglish-fabric-26.4-1.3.9.jar` |
+| Fabric | 26.3 | 25 | `sayitenglish-fabric-26.3-1.3.9.jar` |
+| Fabric | 26.2 | 25 | `sayitenglish-fabric-26.2-1.3.9.jar` |
+| Fabric | 26.1.2 | 25 | `sayitenglish-fabric-26.1.2-1.3.9.jar` |
+| Fabric | 1.21.11 | 21 | `sayitenglish-fabric-1.21.11-1.3.9.jar` |
+| Fabric | 1.21.10 | 21 | `sayitenglish-fabric-1.21.10-1.3.9.jar` |
+| Fabric | 1.20.1 | 17 | `sayitenglish-fabric-1.20.1-1.3.9.jar` |
+| Forge | 26.4 | 25 | `sayitenglish-forge-26.4-1.3.9.jar` |
+| Forge | 26.3 | 25 | `sayitenglish-forge-26.3-1.3.9.jar` |
+| Forge | 1.20.1 | 17 | `sayitenglish-forge-1.20.1-1.3.9.jar` |
+| NeoForge | 26.4 | 25 | `sayitenglish-neoforge-26.4-1.3.9.jar` |
+| NeoForge | 26.3 | 25 | `sayitenglish-neoforge-26.3-1.3.9.jar` |
+| NeoForge | 1.21.1 | 21 | `sayitenglish-neoforge-1.21.1-1.3.9.jar` |
 
-SayIt is also waiting for review on CurseForge and Modrinth.
+SayIt is also waiting for file review on CurseForge.
 
 ## Install
 
@@ -96,7 +104,7 @@ For multiplayer, install it on the server and on every player's game.
 
 ## FAQ
 
-**Can I learn English with it?** Yes. English is one of the 24 languages. Choose it when you join a world, or later in Settings (`U`).
+**Can I learn English with it?** Yes. English is one of the 32 languages. Choose it when you join a world, or later in Settings (`U`).
 
 **Do I need a microphone?** No. You can type every answer (`Y`) or choose Typing only in Settings. Multiple-choice questions only need a click.
 
@@ -120,7 +128,7 @@ The full source is in this repository (Stonecutter, one source tree for every lo
    list them in `gradle.properties`:
    `org.gradle.java.installations.paths=/path/jdk-17,/path/jdk-21,/path/jdk-25`.
 2. `./gradlew buildAll` builds every version; the jars are collected in `build/libs/<version>/`.
-   One version only: `./gradlew :26.3-fabric:build` (the folder names under `versions/`).
+   One version only: `./gradlew :26.4-fabric:build` (the folder names under `versions/`).
 
 `libs/` holds the bundled libraries that are not on Maven (sherpa-onnx with its native libraries, Kuromoji).
 

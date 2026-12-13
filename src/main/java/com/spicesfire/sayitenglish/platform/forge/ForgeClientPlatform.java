@@ -48,9 +48,17 @@ import net.minecraftforge.fml.ModLoadingContext;
 public final class ForgeClientPlatform implements ClientPlatform {
 	private record RendererEntry<T extends Entity>(Supplier<? extends EntityType<? extends T>> type,
 			EntityRendererProvider<T> factory) {
+		//? if >=26.4 {
+		/^// 26.4: entity renderers are a client registry, keyed like the entity type
+		void register(net.minecraftforge.registries.RegisterEvent event) {
+			event.register(net.minecraft.client.core.registries.ClientRegistries.ENTITY_RENDERER,
+					net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type.get()), () -> factory);
+		}
+		^///?} else {
 		void register(EntityRenderersEvent.RegisterRenderers event) {
 			event.registerEntityRenderer(type.get(), factory);
 		}
+		//?}
 	}
 
 	private record HudLayer(Identifier name, HudRenderer renderer) {
@@ -65,7 +73,11 @@ public final class ForgeClientPlatform implements ClientPlatform {
 	/^* Called from the entrypoint (client only), BEFORE {@code SayItClient.init()}. ^/
 	static void bootstrap() {
 		//? if >=26 {
+		//? if >=26.4 {
+		/^net.minecraftforge.registries.RegisterEvent.getBus(ForgePlatform.modEventBus()).addListener(event -> RENDERERS.forEach(c -> c.register(event)));
+		^///?} else {
 		EntityRenderersEvent.RegisterRenderers.BUS.addListener(event -> RENDERERS.forEach(c -> c.register(event)));
+		//?}
 		// At the end of the root layer stack: registration order = draw order, above the vanilla HUD (like Fabric addLast).
 		AddGuiOverlayLayersEvent.BUS.addListener(
 				event -> LAYERS.forEach(k -> event.getLayeredDraw().add(k.name(), k.renderer()::draw)));

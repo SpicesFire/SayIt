@@ -591,5 +591,13 @@
   "sayitenglish.desc.fade_readings": "Рядок читання зникає для слів, які ти знаєш (пройдено два повторення). Утримуй клавішу підказки, щоб його побачити.",
   "sayitenglish.quiz.listen": "Що ти почув?",
   "sayitenglish.quiz.listen_again": "Натисни %s, щоб почути ще раз",
-  "sayitenglish.quiz.bedtime": "Перед сном: три короткі питання про твої слова."
+  "sayitenglish.quiz.bedtime": "Перед сном: три короткі питання про твої слова.",
+  "sayitenglish.rules.reverse_quiz": "Зворотні запитання: %s",
+  "sayitenglish.desc.reverse_quiz": "Частина запитань з варіантами йде навпаки: слово показано мовою, яку ти вчиш, а ти обираєш, що воно означає.",
+  "sayitenglish.rules.quiz_hints": "Підказка на півдорозі: %s",
+  "sayitenglish.desc.quiz_hints": "Коли мине половина часу, один хибний варіант у запитанні зникає.",
+  "sayitenglish.quiz.reverse": "Що це означає?",
+  "sayitenglish.chat.combo": "%s правильно поспіль! Регенерація.",
+  "sayitenglish.chat.combo_gold": "%s правильно поспіль! Золоті серця.",
+  "sayitenglish.run.tricky": "Теж складні: %s"
 }

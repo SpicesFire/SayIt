@@ -106,6 +106,8 @@ public final class ChallengeManager {
 		long lastReview;
 		/** Wrong answers in a row (hard mode). */
 		int misses;
+		/** 1.3.9: right answers in a row (graded questions); every 5th gives regeneration, every 10th golden hearts. */
+		int combo;
 		/** 1.3.6: tick this player was first seen (the holiday greeting waits a minute after joining). */
 		long seenAt = -1;
 		/** Deaths seen so far (statistic), -1 until first read: a new death means a new Pocket Dictionary. */
@@ -1452,11 +1454,21 @@ public final class ChallengeManager {
 	private static void reward(ServerPlayer player, State s, Config cfg, boolean passed) {
 		if (passed) {
 			s.misses = 0;
+			s.combo++;
 			if (cfg.rewards) {
 				Compat.randomEffect(player, true, RANDOM);
 			}
+			if (cfg.comboRewards && s.combo % 5 == 0) {
+				// 1.3.9: a run of right answers: regeneration every 5th, golden (absorption) hearts every 10th
+				boolean gold = s.combo % 10 == 0;
+				Compat.comboEffect(player, gold);
+				player.sendSystemMessage(Component.translatableWithFallback(gold ? "sayitenglish.chat.combo_gold" : "sayitenglish.chat.combo",
+						gold ? "%s right in a row! Golden hearts." : "%s right in a row! Regeneration.", s.combo)
+						.withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE));
+			}
 			return;
 		}
+		s.combo = 0;
 		hit(player, cfg.penalty);
 		// the extra penalty (Game rules), on top of the main one
 		if (!cfg.extraPenalty.equals(cfg.penalty)) {
@@ -2116,6 +2128,22 @@ public final class ChallengeManager {
 			player.sendSystemMessage(never
 					? Component.translatableWithFallback("sayitenglish.run.never", "Never learned: %1$s (0 for %2$s)", name, most)
 					: Component.translatableWithFallback("sayitenglish.run.hardest", "Hardest: %1$s (%2$s misses)", name, most));
+		}
+		// 1.3.9: the next most missed words of the run too, not just the hardest one
+		List<Map.Entry<String, Integer>> rest = new ArrayList<>(r.misses.entrySet());
+		String skip = worst == null ? "" : worst;
+		rest.removeIf(e -> e.getKey().equals(skip) || item(e.getKey()) == null);
+		rest.sort((a, b) -> Integer.compare(b.getValue(), a.getValue()));
+		if (!rest.isEmpty()) {
+			net.minecraft.network.chat.MutableComponent list = Component.empty();
+			for (int i = 0; i < Math.min(4, rest.size()); i++) {
+				if (i > 0) {
+					list.append(", ");
+				}
+				list.append(new ItemStack(item(rest.get(i).getKey())).getHoverName()).append(" ×" + rest.get(i).getValue());
+			}
+			player.sendSystemMessage(Component.translatableWithFallback("sayitenglish.run.tricky", "Also hard: %s", list)
+					.withStyle(gray));
 		}
 		player.sendSystemMessage(Component.translatableWithFallback("sayitenglish.run.reset",
 				"A new run: /sayit run reset").withStyle(gray));

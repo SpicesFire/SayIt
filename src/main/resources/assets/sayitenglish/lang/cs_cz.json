@@ -76,5 +76,13 @@
   "sayitenglish.n.11": "jedenáct",
   "sayitenglish.n.12": "dvanáct",
   "sayitenglish.s.holidays.0": "Krásné svátky!",
-  "sayitenglish.s.new_year.0": "Šťastný nový rok!"
+  "sayitenglish.s.new_year.0": "Šťastný nový rok!",
+  "sayitenglish.rules.reverse_quiz": "Obrácené otázky: %s",
+  "sayitenglish.desc.reverse_quiz": "Některé otázky s výběrem jdou obráceně: slovo je v jazyce, který se učíš, a ty vybíráš, co znamená.",
+  "sayitenglish.rules.quiz_hints": "Nápověda v půlce času: %s",
+  "sayitenglish.desc.quiz_hints": "Když uplyne polovina času, jedna špatná odpověď otázky s výběrem zmizí.",
+  "sayitenglish.quiz.reverse": "Co to znamená?",
+  "sayitenglish.chat.combo": "%s správně za sebou! Regenerace.",
+  "sayitenglish.chat.combo_gold": "%s správně za sebou! Zlatá srdce.",
+  "sayitenglish.run.tricky": "Také těžké: %s"
 }

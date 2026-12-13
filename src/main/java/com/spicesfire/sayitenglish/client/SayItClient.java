@@ -45,7 +45,7 @@ public final class SayItClient {
 		slowKey = ClientCompat.key("key.sayitenglish.listen_slow", InputConstants.KEY_K);
 		c.registerKey(slowKey);
 		for (int i = 0; i < 4; i++) {
-			answerKeys[i] = ClientCompat.key("key.sayitenglish.answer" + (i + 1), 321 + i); // GLFW keypad 1-4
+			answerKeys[i] = ClientCompat.key("key.sayitenglish.answer" + (i + 1), InputConstants.KEY_NUMPAD1 + i);
 			c.registerKey(answerKeys[i]);
 		}
 		dictionaryKey = ClientCompat.key("key.sayitenglish.dictionary", InputConstants.KEY_O);
@@ -129,11 +129,32 @@ public final class SayItClient {
 	/** The macOS microphone help went to chat already (once per game start). */
 	private static boolean macHelpShown;
 
+	private static boolean keysChecked;
+
+	/** 1.3.9: up to 1.3.8 the answer keys were saved as keys that do not exist on 26.3 and newer: back to keypad 1-4. */
+	private static void repairAnswerKeys(Minecraft mc) {
+		boolean changed = false;
+		for (int i = 0; i < 4; i++) {
+			if (answerKeys[i].saveString().equals("key.keyboard." + (321 + i))) {
+				answerKeys[i].setKey(answerKeys[i].getDefaultKey());
+				changed = true;
+			}
+		}
+		if (changed) {
+			KeyMapping.resetMapping();
+			mc.options.save();
+		}
+	}
+
 	private static void tick() {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.player == null) {
 			OthersHud.entries = java.util.List.of(); // left the server: its list goes with it
 			return;
+		}
+		if (!keysChecked) { // in a world, not at the first tick: Forge loads the saved keys later than that
+			keysChecked = true;
+			repairAnswerKeys(mc);
 		}
 		if (Microphone.deadSilent && !macHelpShown && Microphone.silentKey().endsWith("_mac")) {
 			// the Minecraft launcher never asks macOS for the microphone, so it is often missing from the list in
@@ -232,7 +253,7 @@ public final class SayItClient {
 		String text = ChallengeSession.lastTarget;
 		if (ChallengeSession.current != null && ChallengeSession.prompt != null) {
 			boolean recall = Config.get().mode.equals("recall") && !Words.gameIsTarget();
-			if (recall && ChallengeSession.quizItems == null && ChallengeSession.remaining() / Math.max(1, ChallengeSession.secondsTotal()) >= 0.5f) {
+			if (recall && ChallengeSession.quizItems == null && !ChallengeSession.quizReverse && ChallengeSession.remaining() / Math.max(1, ChallengeSession.secondsTotal()) >= 0.5f) {
 				// in recall mode the word is still hidden: hearing it would give it away
 				message(net.minecraft.network.chat.Component.translatable("sayitenglish.tts.after_hint"), true);
 				return;

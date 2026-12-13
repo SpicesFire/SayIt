@@ -591,5 +591,13 @@
   "sayitenglish.desc.fade_readings": "Nawawala ang linya ng basa sa mga salitang alam mo na (pumasa sa dalawang review). Pindutin nang matagal ang silip na key para makita.",
   "sayitenglish.quiz.listen": "Alin ang narinig mo?",
   "sayitenglish.quiz.listen_again": "Pindutin ang %s para marinig ulit",
-  "sayitenglish.quiz.bedtime": "Bago matulog: tatlong mabilis na tanong tungkol sa mga salita mo."
+  "sayitenglish.quiz.bedtime": "Bago matulog: tatlong mabilis na tanong tungkol sa mga salita mo.",
+  "sayitenglish.rules.reverse_quiz": "Baligtad na tanong: %s",
+  "sayitenglish.desc.reverse_quiz": "Ang ilang multiple-choice na tanong ay baligtad: makikita ang salita sa wikang inaaral mo at pipiliin mo kung ano ang ibig sabihin nito.",
+  "sayitenglish.rules.quiz_hints": "Pahiwatig sa kalahati ng oras: %s",
+  "sayitenglish.desc.quiz_hints": "Kapag lumipas na ang kalahati ng oras, aalisin ang isang maling sagot sa multiple-choice na tanong.",
+  "sayitenglish.quiz.reverse": "Ano ang ibig sabihin nito?",
+  "sayitenglish.chat.combo": "%s tama nang sunod-sunod! Regeneration.",
+  "sayitenglish.chat.combo_gold": "%s tama nang sunod-sunod! Gintong puso.",
+  "sayitenglish.run.tricky": "Mahirap din: %s"
 }

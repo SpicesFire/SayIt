@@ -1,5 +1,10 @@
 package com.spicesfire.sayitenglish;
 
+//? if >=26.4 {
+/*import net.minecraft.commands.arguments.StringArgument;
+*///?} else {
+import com.mojang.brigadier.arguments.StringArgumentType;
+//?}
 import java.util.List;
 
 import org.slf4j.Logger;
@@ -55,7 +60,8 @@ public final class SayIt {
 		p.clientboundPacket(Packets.Others.TYPE);
 		ChallengeManager.init();
 
-		p.commands((dispatcher, buildContext, selection) -> dispatcher.register(Commands.literal(MOD_ID)
+		p.commands((dispatcher, buildContext, selection) -> {
+			var root = dispatcher.register(Commands.literal(MOD_ID)
 				.then(Commands.literal("stats").executes(ctx -> {
 					ServerPlayer player = ctx.getSource().getPlayerOrException();
 					Progress pr = ChallengeManager.progress(player);
@@ -119,36 +125,68 @@ public final class SayIt {
 					return n;
 				}))
 				// /sayit ask <players> <stem> [item]: a modpack's own sentence (sayitenglish.s.<stem>.<n> in a resource pack)
-				.then(Commands.literal("ask").requires(SayIt::gamemaster)
+				.then(Commands.literal("ask").requires(gamemaster())
 						.then(Commands.argument("players", net.minecraft.commands.arguments.EntityArgument.players())
-								.then(Commands.argument("stem", com.mojang.brigadier.arguments.StringArgumentType.word())
+								.then(Commands.argument("stem", word())
 										.executes(ctx -> ask(ctx, null))
-										.then(Commands.argument("item", com.mojang.brigadier.arguments.StringArgumentType.greedyString())
-												.executes(ctx -> ask(ctx, com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "item")))))))
+										.then(Commands.argument("item", greedy())
+												.executes(ctx -> ask(ctx, string(ctx, "item")))))))
 				.then(Commands.literal("reset").executes(ctx -> {
 					ChallengeManager.reset(ctx.getSource().getPlayerOrException());
 					ctx.getSource().sendSuccess(() -> Component.translatable("sayitenglish.chat.reset"), false);
 					return 1;
-				}))));
+				})));
+			// 1.3.9: the short name the messages and the store page always used
+			dispatcher.register(Commands.literal("sayit").redirect(root));
+		});
 
 		LOGGER.info("{} loaded", MOD_ID);
 	}
 
 	/** Command blocks, functions, the console and operators (permission level 2). */
-	private static boolean gamemaster(net.minecraft.commands.CommandSourceStack source) {
+	private static java.util.function.Predicate<net.minecraft.commands.CommandSourceStack> gamemaster() {
 		//? if >1.21.10 {
-		return source.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER);
+		// vanilla's own check: 26.4 refuses any other predicate and the server does not start
+		return Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(
+				net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER));
 		//?} else {
-		/*return source.hasPermission(2);
+		/*return source -> source.hasPermission(2);
 		*///?}
 	}
+
+	// 26.4 only takes vanilla's own argument types: with Brigadier's string type the server does not start
+	//? if >=26.4 {
+	/*private static com.mojang.brigadier.arguments.ArgumentType<String> word() {
+		return StringArgument.word();
+	}
+
+	private static com.mojang.brigadier.arguments.ArgumentType<String> greedy() {
+		return StringArgument.greedyString();
+	}
+
+	private static String string(com.mojang.brigadier.context.CommandContext<net.minecraft.commands.CommandSourceStack> ctx, String name) {
+		return StringArgument.getString(ctx, name);
+	}
+	*///?} else {
+	private static com.mojang.brigadier.arguments.ArgumentType<String> word() {
+		return StringArgumentType.word();
+	}
+
+	private static com.mojang.brigadier.arguments.ArgumentType<String> greedy() {
+		return StringArgumentType.greedyString();
+	}
+
+	private static String string(com.mojang.brigadier.context.CommandContext<net.minecraft.commands.CommandSourceStack> ctx, String name) {
+		return StringArgumentType.getString(ctx, name);
+	}
+	//?}
 
 	private static final java.util.regex.Pattern STEM = java.util.regex.Pattern.compile("[a-z0-9_.]{1,64}");
 
 	/** Runs /sayit ask for every selected player; the result is how many were asked (for command blocks and functions). */
 	private static int ask(com.mojang.brigadier.context.CommandContext<net.minecraft.commands.CommandSourceStack> ctx,
 			String item) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
-		String stem = com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "stem");
+		String stem = string(ctx, "stem");
 		var source = ctx.getSource();
 		if (!STEM.matcher(stem).matches()) {
 			source.sendFailure(Component.literal("SayIt: the sentence name may only use a-z, 0-9, _ and . (keys: sayitenglish.s.<name>.0, .1 …)"));

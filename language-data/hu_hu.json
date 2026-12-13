@@ -591,5 +591,13 @@
   "sayitenglish.desc.fade_readings": "Az olvasat sora eltűnik a már ismert szavaknál (két ismétlés sikerült). Tartsd lenyomva a kukucskáló gombot, hogy lásd.",
   "sayitenglish.quiz.listen": "Melyiket hallottad?",
   "sayitenglish.quiz.listen_again": "Nyomd meg: %s, hogy újra halld",
-  "sayitenglish.quiz.bedtime": "Alvás előtt: három gyors kérdés a szavaidról."
+  "sayitenglish.quiz.bedtime": "Alvás előtt: három gyors kérdés a szavaidról.",
+  "sayitenglish.rules.reverse_quiz": "Fordított kérdések: %s",
+  "sayitenglish.desc.reverse_quiz": "Néhány feleletválasztós kérdés fordítva megy: a szó a tanult nyelven jelenik meg, te pedig kiválasztod, mit jelent.",
+  "sayitenglish.rules.quiz_hints": "Tipp félidőben: %s",
+  "sayitenglish.desc.quiz_hints": "Amikor letelt az idő fele, a feleletválasztós kérdés egyik rossz válasza eltűnik.",
+  "sayitenglish.quiz.reverse": "Mit jelent?",
+  "sayitenglish.chat.combo": "%s helyes egymás után! Regeneráció.",
+  "sayitenglish.chat.combo_gold": "%s helyes egymás után! Arany szívek.",
+  "sayitenglish.run.tricky": "Szintén nehéz: %s"
 }

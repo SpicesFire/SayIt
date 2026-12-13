@@ -76,5 +76,13 @@
   "sayitenglish.n.11": "он бір",
   "sayitenglish.n.12": "он екі",
   "sayitenglish.s.holidays.0": "Мерекелеріңізбен!",
-  "sayitenglish.s.new_year.0": "Жаңа жылыңызбен!"
+  "sayitenglish.s.new_year.0": "Жаңа жылыңызбен!",
+  "sayitenglish.rules.reverse_quiz": "Кері сұрақтар: %s",
+  "sayitenglish.desc.reverse_quiz": "Кейбір таңдау сұрақтары керісінше қойылады: сөз үйреніп жүрген тіліңде көрсетіледі, ал сен оның мағынасын таңдайсың.",
+  "sayitenglish.rules.quiz_hints": "Уақыттың жартысында кеңес: %s",
+  "sayitenglish.desc.quiz_hints": "Уақыттың жартысы өткенде таңдау сұрағындағы бір қате жауап алынып тасталады.",
+  "sayitenglish.quiz.reverse": "Бұл нені білдіреді?",
+  "sayitenglish.chat.combo": "Қатарынан %s дұрыс! Қалпына келу.",
+  "sayitenglish.chat.combo_gold": "Қатарынан %s дұрыс! Алтын жүректер.",
+  "sayitenglish.run.tricky": "Тағы қиындары: %s"
 }

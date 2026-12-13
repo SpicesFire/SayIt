@@ -78,7 +78,12 @@ public class BarterScreen extends Screen {
 	}
 
 	@Override
-	//? if >=26.1 {
+	//? if >=26.4 {
+	/*public void extractRenderState(GuiGraphicsExtractor g) {
+		super.extractRenderState(g);
+		int mouseX = g.mouseX(), mouseY = g.mouseY();
+		float partialTick = g.partialTicks();
+	*///?} elif >=26.1 {
 	public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
 		super.extractRenderState(g, mouseX, mouseY, partialTick);
 	//?} elif >=1.20.2 {
@@ -95,7 +100,15 @@ public class BarterScreen extends Screen {
 		ClientCompat.centered(g, this.font, net.minecraft.locale.Language.getInstance().getOrDefault("sayitenglish.barter.hint"), cx, y - 14, 0xFF9A9AAA);
 	}
 
-	//? if >=26.1 {
+	//? if >=26.4 {
+	/*@Override
+	public void extractBackground(GuiGraphicsExtractor g) {
+		super.extractBackground(g);
+		drawFrame(g);
+	}
+
+	private void drawFrame(GuiGraphicsExtractor g) {
+	*///?} elif >=26.1 {
 	@Override
 	public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
 		super.extractBackground(g, mouseX, mouseY, partialTick);

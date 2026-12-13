@@ -395,6 +395,35 @@ public final class Words {
 		return out;
 	}
 
+	/**
+	 * 1.3.9: a reverse question: the asked item and three of the same kind whose names in the player's own language
+	 * differ, as item ids (shuffled). Null when the asked thing is not an item or there are not enough others.
+	 */
+	public static List<String> reverseOptions(com.spicesfire.sayitenglish.Packets.Challenge c, Prompt p) {
+		if (!itemKind(c.kind()) || ChallengeManager.item(c.subject()) == null || p.nativeText().isBlank()
+				|| p.target().equalsIgnoreCase(p.nativeText())) { // spelled the same in both languages: it would show its own answer
+			return null;
+		}
+		List<String> out = new ArrayList<>();
+		out.add(c.subject());
+		java.util.Set<String> names = new java.util.HashSet<>();
+		names.add(p.nativeText().toLowerCase(Locale.ROOT));
+		for (String id : similarIds(c.subject(), 12)) {
+			if (out.size() >= 4) {
+				break;
+			}
+			String name = word(id).nativeText();
+			if (name != null && !name.isBlank() && names.add(name.toLowerCase(Locale.ROOT))) {
+				out.add(id);
+			}
+		}
+		if (out.size() < 4) {
+			return null;
+		}
+		Collections.shuffle(out, RANDOM);
+		return out;
+	}
+
 	/** Ids of items in the same Pocket Dictionary group as this one, learned words first. Not the item itself. */
 	static List<String> similarIds(String itemId, int count) {
 		int group = DictionaryScreen.groupOf(itemId);

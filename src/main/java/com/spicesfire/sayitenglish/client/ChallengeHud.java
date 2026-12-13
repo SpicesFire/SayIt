@@ -24,7 +24,7 @@ public final class ChallengeHud {
 	}
 
 	private static final int GOLD = 0xFFFFC94A, GREEN = 0xFF5BE37D, RED = 0xFFFF5A5A, GRAY = 0xFFB8B8C8,
-			DIM = 0xFF8A8A9A, PANEL = 0xD0181A26, BAR_BG = 0xFF2C2E3E, READING = 0xFF8FD3FF, FOCUS = 0xFF6CF0FF;
+			DIM = 0xFF8A8A9A, PANEL = 0xD0181A26, BAR_BG = 0xFF2C2E3E, READING = 0xFF8FD3FF, FOCUS = 0xFF6CF0FF, DIMMED = 0xFF4A4C5A;
 
 	/** The trade screen covers the HUD: its question is drawn again on top of the screen. */
 	//? if >=26.1 {
@@ -137,6 +137,18 @@ public final class ChallengeHud {
 					.toUpperCase(java.util.Locale.forLanguageTag(mc.getLanguageManager().getSelected().replace('_', '-')));
 			textW = Math.max(font.width(small), pictures.size() * 34);
 			w = Math.min(screenW - 16, Math.max(w, textW + 44));
+		} else if (quiz != null && ChallengeSession.quizReverse) {
+			// 1.3.9: a reverse question: the learned word (and its reading) is shown, the answers are what it means
+			big = p.target();
+			small = "";
+			reading = Words.readingFaded(c.subject()) ? "" : Words.reading(p.target());
+			label = I18n.get("sayitenglish.quiz.reverse")
+					.toUpperCase(java.util.Locale.forLanguageTag(mc.getLanguageManager().getSelected().replace('_', '-')));
+			textW = Math.max((int) (ClientCompat.width(font, big) * bigScale), font.width(reading));
+			for (String o : quiz) {
+				textW = Math.max(textW, font.width("4. " + o));
+			}
+			w = Math.min(screenW - 16, Math.max(w, textW + 44));
 		} else if (quiz != null) {
 			// a multiple-choice question: the answer must not be shown, only what it means
 			big = sameLanguage ? "?" : p.nativeText();
@@ -152,7 +164,8 @@ public final class ChallengeHud {
 		// the header line ("WHICH ONE IS IT IN GERMAN" can be longer than "SAY IT IN GERMAN"): room for it all
 		w = Math.min(screenW - 16, Math.max(w, 30 + font.width(label) + 12
 				+ (reveal ? font.width(listen) + 6 : 0) + font.width(secs) + 6));
-		boolean quizReadings = quiz != null && pictures == null && quiz.stream().anyMatch(o -> !Words.reading(o).isEmpty());
+		boolean quizReadings = quiz != null && pictures == null && !ChallengeSession.quizReverse
+				&& quiz.stream().anyMatch(o -> !Words.reading(o).isEmpty());
 		int h = 50 + (small.isEmpty() ? 0 : 10) + (reading.isEmpty() ? 0 : 11)
 				+ (quiz == null ? 0 : pictures != null ? 20 : quiz.size() * (quizReadings ? 20 : 10));
 		// where the player wants it (Settings › Panel: a preset, or dragged anywhere)
@@ -163,7 +176,7 @@ public final class ChallengeHud {
 
 		ClientCompat.fill(g, x, y, x + w, y + h, PANEL);
 		ClientCompat.fill(g, x, y, x + 2, y + h, GOLD);
-		if (!p.icon().isEmpty() && pictures == null) {
+		if (!p.icon().isEmpty() && pictures == null && !(quiz != null && ChallengeSession.quizReverse)) {
 			ClientCompat.item(g, p.icon(), x + 8, y + 14);
 		}
 		int tx = x + 30;
@@ -210,13 +223,15 @@ public final class ChallengeHud {
 		}
 		if (quiz != null && pictures != null) {
 			for (int i = 0; i < pictures.size(); i++) {
-				ClientCompat.text(g, font, (i + 1) + ".", tx + i * 34, line + 5, 0xFFFFFFFF);
+				ClientCompat.text(g, font, (i + 1) + ".", tx + i * 34, line + 5, i == ChallengeSession.quizDimmed ? DIMMED : 0xFFFFFFFF);
 				ClientCompat.item(g, pictures.get(i), tx + i * 34 + 12, line);
 			}
 			line += 20;
 		} else if (quiz != null) {
 			for (int i = 0; i < quiz.size(); i++) {
-				ClientCompat.text(g, font, (i + 1) + ". " + quiz.get(i), tx, line, 0xFFFFFFFF);
+				// 1.3.9: the wrong answer taken away at half time is greyed out
+				boolean gone = i == ChallengeSession.quizDimmed;
+				ClientCompat.text(g, font, (i + 1) + ". " + (gone ? "—" : quiz.get(i)), tx, line, gone ? DIMMED : 0xFFFFFFFF);
 				line += 10;
 				if (quizReadings) {
 					// how the answer is read: furigana / pinyin / Latin letters, under it

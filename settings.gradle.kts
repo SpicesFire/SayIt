@@ -28,14 +28,17 @@ stonecutter {
         fun node(mc: String, loader: String, script: String = loader) {
             version("$mc-$loader", mc).buildscript = "build.$script.gradle.kts"
         }
+        node("26.4", "fabric")
         node("26.3", "fabric")
         node("26.2", "fabric")
         node("26.1.2", "fabric")
         node("1.21.11", "fabric", "fabric-remap")
         node("1.21.10", "fabric", "fabric-remap")
         node("1.20.1", "fabric", "fabric-remap")
+        node("26.4", "neoforge")
         node("26.3", "neoforge")
         node("1.21.1", "neoforge")
+        node("26.4", "forge")
         node("26.3", "forge")
         node("1.20.1", "forge", "legacyforge")
 

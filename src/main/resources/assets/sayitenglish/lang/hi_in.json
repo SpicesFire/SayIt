@@ -76,5 +76,13 @@
   "sayitenglish.n.11": "ग्यारह",
   "sayitenglish.n.12": "बारह",
   "sayitenglish.s.holidays.0": "छुट्टियों की शुभकामनाएँ!",
-  "sayitenglish.s.new_year.0": "नया साल मुबारक हो!"
+  "sayitenglish.s.new_year.0": "नया साल मुबारक हो!",
+  "sayitenglish.rules.reverse_quiz": "उल्टे सवाल: %s",
+  "sayitenglish.desc.reverse_quiz": "कुछ बहुविकल्पीय सवाल उल्टे पूछे जाते हैं: शब्द सीखी जा रही भाषा में दिखता है और आप उसका अर्थ चुनते हैं।",
+  "sayitenglish.rules.quiz_hints": "आधे समय पर संकेत: %s",
+  "sayitenglish.desc.quiz_hints": "आधा समय बीतने पर बहुविकल्पीय सवाल का एक गलत उत्तर हटा दिया जाता है।",
+  "sayitenglish.quiz.reverse": "इसका क्या अर्थ है?",
+  "sayitenglish.chat.combo": "लगातार %s सही! पुनर्जनन।",
+  "sayitenglish.chat.combo_gold": "लगातार %s सही! सुनहरे दिल।",
+  "sayitenglish.run.tricky": "ये भी कठिन: %s"
 }

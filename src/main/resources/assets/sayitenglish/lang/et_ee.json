@@ -76,5 +76,13 @@
   "sayitenglish.n.11": "üksteist",
   "sayitenglish.n.12": "kaksteist",
   "sayitenglish.s.holidays.0": "Häid pühi!",
-  "sayitenglish.s.new_year.0": "Head uut aastat!"
+  "sayitenglish.s.new_year.0": "Head uut aastat!",
+  "sayitenglish.rules.reverse_quiz": "Vastupidised küsimused: %s",
+  "sayitenglish.desc.reverse_quiz": "Osa valikvastustega küsimusi käib teistpidi: sõna on õpitavas keeles ja sina valid, mida see tähendab.",
+  "sayitenglish.rules.quiz_hints": "Vihje poole aja pealt: %s",
+  "sayitenglish.desc.quiz_hints": "Kui pool aega on läbi, eemaldatakse valikküsimusest üks vale vastus.",
+  "sayitenglish.quiz.reverse": "Mida see tähendab?",
+  "sayitenglish.chat.combo": "%s õiget järjest! Taastumine.",
+  "sayitenglish.chat.combo_gold": "%s õiget järjest! Kuldsed südamed.",
+  "sayitenglish.run.tricky": "Ka rasked: %s"
 }

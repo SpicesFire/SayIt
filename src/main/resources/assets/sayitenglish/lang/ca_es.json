@@ -76,5 +76,13 @@
   "sayitenglish.n.11": "onze",
   "sayitenglish.n.12": "dotze",
   "sayitenglish.s.holidays.0": "Bones festes!",
-  "sayitenglish.s.new_year.0": "Bon any nou!"
+  "sayitenglish.s.new_year.0": "Bon any nou!",
+  "sayitenglish.rules.reverse_quiz": "Preguntes al revés: %s",
+  "sayitenglish.desc.reverse_quiz": "Algunes preguntes d'opció múltiple van al revés: la paraula surt en l'idioma que aprens i tries què vol dir.",
+  "sayitenglish.rules.quiz_hints": "Pista a mig temps: %s",
+  "sayitenglish.desc.quiz_hints": "Quan passa la meitat del temps, es treu una resposta incorrecta de la pregunta d'opció múltiple.",
+  "sayitenglish.quiz.reverse": "Què vol dir?",
+  "sayitenglish.chat.combo": "%s encerts seguits! Regeneració.",
+  "sayitenglish.chat.combo_gold": "%s encerts seguits! Cors daurats.",
+  "sayitenglish.run.tricky": "També difícils: %s"
 }

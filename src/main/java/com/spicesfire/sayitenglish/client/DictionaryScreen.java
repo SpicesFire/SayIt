@@ -281,7 +281,12 @@ public class DictionaryScreen extends Screen {
 	}
 
 	@Override
-	//? if >=26.1 {
+	//? if >=26.4 {
+	/*public void extractRenderState(GuiGraphicsExtractor g) {
+		super.extractRenderState(g);
+		int mouseX = g.mouseX(), mouseY = g.mouseY();
+		float partialTick = g.partialTicks();
+	*///?} elif >=26.1 {
 	public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
 		super.extractRenderState(g, mouseX, mouseY, partialTick);
 	//?} elif >=1.20.2 {

@@ -591,5 +591,13 @@
   "sayitenglish.desc.fade_readings": "Строка чтения исчезает у слов, которые ты знаешь (пройдены два повторения). Удерживай клавишу подсказки, чтобы её увидеть.",
   "sayitenglish.quiz.listen": "Что ты услышал?",
   "sayitenglish.quiz.listen_again": "Нажми %s, чтобы услышать снова",
-  "sayitenglish.quiz.bedtime": "Перед сном: три коротких вопроса о твоих словах."
+  "sayitenglish.quiz.bedtime": "Перед сном: три коротких вопроса о твоих словах.",
+  "sayitenglish.rules.reverse_quiz": "Обратные вопросы: %s",
+  "sayitenglish.desc.reverse_quiz": "Часть вопросов с вариантами идёт наоборот: слово показано на изучаемом языке, а ты выбираешь, что оно значит.",
+  "sayitenglish.rules.quiz_hints": "Подсказка на полпути: %s",
+  "sayitenglish.desc.quiz_hints": "Когда проходит половина времени, один неверный вариант в вопросе исчезает.",
+  "sayitenglish.quiz.reverse": "Что это значит?",
+  "sayitenglish.chat.combo": "%s верно подряд! Регенерация.",
+  "sayitenglish.chat.combo_gold": "%s верно подряд! Золотые сердца.",
+  "sayitenglish.run.tricky": "Тоже трудные: %s"
 }

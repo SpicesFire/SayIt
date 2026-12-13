@@ -589,5 +589,13 @@
   "sayitenglish.desc.fade_readings": "De uitspraakregel verdwijnt bij woorden die je kent (twee herhalingen gehaald). Houd de spiektoets ingedrukt om hem te zien.",
   "sayitenglish.quiz.listen": "Welke hoorde je?",
   "sayitenglish.quiz.listen_again": "Druk op %s om het nog eens te horen",
-  "sayitenglish.quiz.bedtime": "Voor het slapen: drie korte vragen over je woorden."
+  "sayitenglish.quiz.bedtime": "Voor het slapen: drie korte vragen over je woorden.",
+  "sayitenglish.rules.reverse_quiz": "Omgekeerde vragen: %s",
+  "sayitenglish.desc.reverse_quiz": "Sommige meerkeuzevragen gaan andersom: het woord staat in de taal die je leert en jij kiest wat het betekent.",
+  "sayitenglish.rules.quiz_hints": "Hint halverwege: %s",
+  "sayitenglish.desc.quiz_hints": "Als de helft van de tijd om is, verdwijnt één fout antwoord van een meerkeuzevraag.",
+  "sayitenglish.quiz.reverse": "Wat betekent het?",
+  "sayitenglish.chat.combo": "%s goed op rij! Regeneratie.",
+  "sayitenglish.chat.combo_gold": "%s goed op rij! Gouden hartjes.",
+  "sayitenglish.run.tricky": "Ook moeilijk: %s"
 }

@@ -139,6 +139,12 @@ public final class Compat {
 		player.addEffect(e);
 	}
 
+	/** 1.3.9: the reward for right answers in a row: a short strong regeneration, or two golden (absorption) hearts. */
+	public static void comboEffect(ServerPlayer player, boolean gold) {
+		player.addEffect(gold ? new MobEffectInstance(MobEffects.ABSORPTION, 60 * 20, 0)
+				: new MobEffectInstance(MobEffects.REGENERATION, 5 * 20, 1));
+	}
+
 	/** A small explosion at the player that hurts but breaks no blocks (the "explosion" penalty). */
 	/** A vanilla creature by its id ("zombie") at a spot next to the player; false when it could not be made. */
 	public static boolean spawn(ServerPlayer player, String id, double x, double y, double z) {

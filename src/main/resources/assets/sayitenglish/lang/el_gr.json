@@ -589,5 +589,13 @@
   "sayitenglish.desc.fade_readings": "Η γραμμή ανάγνωσης χάνεται στις λέξεις που ξέρεις (δύο επαναλήψεις πέτυχαν). Κράτα πατημένο το πλήκτρο ματιάς για να τη δεις.",
   "sayitenglish.quiz.listen": "Ποιο άκουσες;",
   "sayitenglish.quiz.listen_again": "Πάτα %s για να το ξανακούσεις",
-  "sayitenglish.quiz.bedtime": "Πριν κοιμηθείς: τρεις γρήγορες ερωτήσεις για τις λέξεις σου."
+  "sayitenglish.quiz.bedtime": "Πριν κοιμηθείς: τρεις γρήγορες ερωτήσεις για τις λέξεις σου.",
+  "sayitenglish.rules.reverse_quiz": "Αντίστροφες ερωτήσεις: %s",
+  "sayitenglish.desc.reverse_quiz": "Κάποιες ερωτήσεις πολλαπλής επιλογής πάνε ανάποδα: η λέξη φαίνεται στη γλώσσα που μαθαίνεις και διαλέγεις τι σημαίνει.",
+  "sayitenglish.rules.quiz_hints": "Βοήθεια στη μέση του χρόνου: %s",
+  "sayitenglish.desc.quiz_hints": "Όταν περάσει ο μισός χρόνος, μια λάθος απάντηση της ερώτησης πολλαπλής επιλογής αφαιρείται.",
+  "sayitenglish.quiz.reverse": "Τι σημαίνει;",
+  "sayitenglish.chat.combo": "%s σωστές στη σειρά! Αναγέννηση.",
+  "sayitenglish.chat.combo_gold": "%s σωστές στη σειρά! Χρυσές καρδιές.",
+  "sayitenglish.run.tricky": "Επίσης δύσκολες: %s"
 }

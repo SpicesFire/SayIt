@@ -119,6 +119,12 @@ public final class ChallengeSession {
 	public static List<String> quiz;
 	/** 1.3.8: a listening question: the pictures of the four answers (same order as {@link #quiz}); null otherwise. */
 	public static List<net.minecraft.world.item.ItemStack> quizItems;
+	/** 1.3.9: a reverse question: the learned word is shown and said, the answers are in the player's own language. */
+	public static boolean quizReverse;
+	/** The right answer of the multiple-choice question when it is not {@code prompt.target()} (reverse questions). */
+	public static String quizRight;
+	/** 1.3.9: the wrong answer taken away at half time as a hint (-1 = none yet). */
+	public static int quizDimmed = -1;
 	/** The quiz screen opened once by itself (after that only the type key opens it again). */
 	public static boolean quizShown;
 	private static volatile boolean answered;
@@ -181,8 +187,26 @@ public final class ChallengeSession {
 		quizShown = false;
 		quiz = Words.quizKind(c.kind()) ? Words.quizOptions(c, prompt) : null;
 		quizItems = null;
-		// 1.3.8: every other multiple-choice question is a listening one: the word is said, the answer is a picture
-		if (quiz != null && Config.get().listenQuiz && !Words.gameIsTarget() && RANDOM.nextBoolean()) {
+		quizReverse = false;
+		quizRight = null;
+		quizDimmed = -1;
+		// 1.3.8: a listening question (the word is said, the answer is a picture); 1.3.9: or a reverse one (the
+		// learned word is shown, the answer is what it means): a third of the multiple-choice questions each
+		int roll = RANDOM.nextInt(3);
+		if (quiz != null && roll == 2 && Config.get().reverseQuiz && !Words.gameIsTarget()) {
+			List<String> ids = Words.reverseOptions(c, prompt);
+			if (ids != null) {
+				List<String> names = new ArrayList<>();
+				for (String id : ids) {
+					names.add(id.equals(c.subject()) ? prompt.nativeText() : Words.word(id).nativeText());
+				}
+				quiz = names;
+				quizReverse = true;
+				quizRight = prompt.nativeText();
+				Speaker.sayQuestion(prompt.target(), language);
+			}
+		}
+		if (quiz != null && !quizReverse && roll == 1 && Config.get().listenQuiz && !Words.gameIsTarget() && !Speaker.silent(language)) {
 			List<String> ids = Words.listenOptions(c, prompt);
 			if (ids != null) {
 				List<String> names = new ArrayList<>();
@@ -193,7 +217,7 @@ public final class ChallengeSession {
 				}
 				quiz = names;
 				quizItems = stacks;
-				Speaker.say(prompt.target(), language);
+				Speaker.sayQuestion(prompt.target(), language);
 			}
 		}
 		tryListen();
@@ -404,12 +428,24 @@ public final class ChallengeSession {
 		ClientPlatform.I.sendToServer(new Packets.Practice(1, ""));
 	}
 
+	/** 1.3.9: the word could not be read aloud: a listening question becomes a written one (same answers). */
+	static void noVoice(String lang) {
+		if (current == null || quizItems == null || !language.equals(lang)) {
+			return;
+		}
+		quizItems = null;
+		Minecraft mc = Minecraft.getInstance();
+		if (ClientCompat.currentScreen(mc) instanceof QuizScreen) {
+			ClientCompat.openScreen(mc, new QuizScreen()); // its buttons showed only numbers
+		}
+	}
+
 	public static void answer(int index) {
-		if (current == null || quiz == null || index < 0 || index >= quiz.size() || answered) {
+		if (current == null || quiz == null || index < 0 || index >= quiz.size() || index == quizDimmed || answered) {
 			return;
 		}
 		String pick = quiz.get(index);
-		boolean right = pick.equals(prompt.target());
+		boolean right = pick.equals(quizRight != null ? quizRight : prompt.target());
 		best = right ? 100 : 0;
 		bestHeard = pick;
 		heard = pick;
@@ -476,6 +512,20 @@ public final class ChallengeSession {
 		}
 		lastTickMs = nowMs;
 		tryListen();
+		if (quiz != null && quizDimmed < 0 && !answered && Config.get().quizHints && !triesMode()
+				&& remaining() < secondsTotal() / 2f) {
+			// 1.3.9: half the time is gone: one wrong answer is taken away
+			List<Integer> wrong = new ArrayList<>();
+			String right = quizRight != null ? quizRight : prompt.target();
+			for (int i = 0; i < quiz.size(); i++) {
+				if (!quiz.get(i).equals(right)) {
+					wrong.add(i);
+				}
+			}
+			if (!wrong.isEmpty()) {
+				quizDimmed = wrong.get(RANDOM.nextInt(wrong.size()));
+			}
+		}
 		long spare = 15_000L - frozenMs - (helpedAt > 0 ? SLOW_MS / 2 : 0);
 		if (!passed && !answered && remaining() <= 0 && !retried && quiz == null && !triesMode() && micOk
 				&& heard.isEmpty() && bestHeard.isEmpty() && spare >= 4_000L) {
@@ -555,6 +605,9 @@ public final class ChallengeSession {
 		prompt = null;
 		quiz = null;
 		quizItems = null;
+		quizReverse = false;
+		quizRight = null;
+		quizDimmed = -1;
 		goHome();
 		if (ClientCompat.currentScreen(mc) instanceof QuizScreen) {
 			ClientCompat.openScreen(mc, null);
@@ -583,6 +636,9 @@ public final class ChallengeSession {
 		prompt = null;
 		quiz = null;
 		quizItems = null;
+		quizReverse = false;
+		quizRight = null;
+		quizDimmed = -1;
 		goHome();
 	}
 

@@ -591,5 +591,13 @@
   "sayitenglish.desc.fade_readings": "已掌握的单词（通过两次复习）不再显示读音行。按住偷看键可以看到。",
   "sayitenglish.quiz.listen": "你听到的是哪个？",
   "sayitenglish.quiz.listen_again": "按 %s 再听一遍",
-  "sayitenglish.quiz.bedtime": "睡前：三道关于你单词的小题。"
+  "sayitenglish.quiz.bedtime": "睡前：三道关于你单词的小题。",
+  "sayitenglish.rules.reverse_quiz": "反向题: %s",
+  "sayitenglish.desc.reverse_quiz": "部分选择题会反过来问：显示所学语言的单词，你来选它的意思。",
+  "sayitenglish.rules.quiz_hints": "半程提示: %s",
+  "sayitenglish.desc.quiz_hints": "时间过半时，选择题会去掉一个错误答案。",
+  "sayitenglish.quiz.reverse": "这是什么意思？",
+  "sayitenglish.chat.combo": "连续答对 %s 题！生命恢复。",
+  "sayitenglish.chat.combo_gold": "连续答对 %s 题！金色爱心。",
+  "sayitenglish.run.tricky": "其他难词: %s"
 }

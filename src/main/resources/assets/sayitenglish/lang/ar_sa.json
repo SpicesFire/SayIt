@@ -589,5 +589,13 @@
   "sayitenglish.desc.fade_readings": "يختفي سطر القراءة للكلمات التي تعرفها (بعد نجاح مراجعتين). اضغط مطولًا على زر اللمحة لتراه.",
   "sayitenglish.quiz.listen": "أيّها سمعت؟",
   "sayitenglish.quiz.listen_again": "اضغط %s لتسمعها مرة أخرى",
-  "sayitenglish.quiz.bedtime": "قبل النوم: ثلاثة أسئلة سريعة عن كلماتك."
+  "sayitenglish.quiz.bedtime": "قبل النوم: ثلاثة أسئلة سريعة عن كلماتك.",
+  "sayitenglish.rules.reverse_quiz": "أسئلة معكوسة: %s",
+  "sayitenglish.desc.reverse_quiz": "بعض أسئلة الاختيار من متعدد تأتي بالعكس: تظهر الكلمة باللغة التي تتعلمها وتختار معناها.",
+  "sayitenglish.rules.quiz_hints": "تلميح في منتصف الوقت: %s",
+  "sayitenglish.desc.quiz_hints": "عند انقضاء نصف الوقت تُحذف إجابة خاطئة واحدة من سؤال الاختيار من متعدد.",
+  "sayitenglish.quiz.reverse": "ماذا تعني؟",
+  "sayitenglish.chat.combo": "%s إجابات صحيحة متتالية! تجدد.",
+  "sayitenglish.chat.combo_gold": "%s إجابات صحيحة متتالية! قلوب ذهبية.",
+  "sayitenglish.run.tricky": "صعبة أيضًا: %s"
 }

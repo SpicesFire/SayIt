@@ -625,5 +625,13 @@
   "sayitenglish.desc.fade_readings": "Bildiğin kelimelerde (iki tekrarı geçtiklerinde) okunuş satırı kaybolur. Görmek için bakma tuşunu basılı tut.",
   "sayitenglish.quiz.listen": "Hangisini duydun?",
   "sayitenglish.quiz.listen_again": "Tekrar duymak için %s",
-  "sayitenglish.quiz.bedtime": "Uyumadan önce kelimelerinle ilgili üç kısa soru."
+  "sayitenglish.quiz.bedtime": "Uyumadan önce kelimelerinle ilgili üç kısa soru.",
+  "sayitenglish.rules.reverse_quiz": "Ters sorular: %s",
+  "sayitenglish.desc.reverse_quiz": "Şıklı soruların bir kısmı ters yönde sorulur: kelime öğrendiğin dilde görünür, sen anlamını seçersin.",
+  "sayitenglish.rules.quiz_hints": "Yarı sürede ipucu: %s",
+  "sayitenglish.desc.quiz_hints": "Sürenin yarısı geçince şıklı sorudaki yanlış cevaplardan biri kaldırılır.",
+  "sayitenglish.quiz.reverse": "Ne anlama geliyor?",
+  "sayitenglish.chat.combo": "Arka arkaya %s doğru! Can yenilenmesi.",
+  "sayitenglish.chat.combo_gold": "Arka arkaya %s doğru! Altın kalpler.",
+  "sayitenglish.run.tricky": "Zorlandıkların: %s"
 }

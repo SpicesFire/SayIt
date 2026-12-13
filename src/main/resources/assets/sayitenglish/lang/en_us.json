@@ -626,5 +626,13 @@
   "sayitenglish.desc.fade_readings": "The reading line disappears for words you know (two reviews passed). Hold the peek key to see it.",
   "sayitenglish.quiz.listen": "Which one did you hear?",
   "sayitenglish.quiz.listen_again": "Press %s to hear it again",
-  "sayitenglish.quiz.bedtime": "Before you sleep: three quick questions about your words."
+  "sayitenglish.quiz.bedtime": "Before you sleep: three quick questions about your words.",
+  "sayitenglish.rules.reverse_quiz": "Reverse questions: %s",
+  "sayitenglish.desc.reverse_quiz": "Some multiple-choice questions go the other way: the word is shown in the language you learn and you pick what it means.",
+  "sayitenglish.rules.quiz_hints": "Half-time hint: %s",
+  "sayitenglish.desc.quiz_hints": "When half the time is gone, one wrong answer of a multiple-choice question is taken away.",
+  "sayitenglish.quiz.reverse": "What does it mean?",
+  "sayitenglish.chat.combo": "%s right in a row! Regeneration.",
+  "sayitenglish.chat.combo_gold": "%s right in a row! Golden hearts.",
+  "sayitenglish.run.tricky": "Also hard: %s"
 }

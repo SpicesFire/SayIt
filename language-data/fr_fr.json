@@ -589,5 +589,13 @@
   "sayitenglish.desc.fade_readings": "La ligne de lecture disparaît pour les mots que tu connais (deux révisions réussies). Maintiens la touche d'aperçu pour la voir.",
   "sayitenglish.quiz.listen": "Lequel as-tu entendu ?",
   "sayitenglish.quiz.listen_again": "Appuie sur %s pour l'entendre encore",
-  "sayitenglish.quiz.bedtime": "Avant de dormir : trois petites questions sur tes mots."
+  "sayitenglish.quiz.bedtime": "Avant de dormir : trois petites questions sur tes mots.",
+  "sayitenglish.rules.reverse_quiz": "Questions inversées : %s",
+  "sayitenglish.desc.reverse_quiz": "Certaines questions à choix multiple vont dans l'autre sens : le mot s'affiche dans la langue apprise et tu choisis ce qu'il veut dire.",
+  "sayitenglish.rules.quiz_hints": "Indice à mi-temps : %s",
+  "sayitenglish.desc.quiz_hints": "À la moitié du temps, une mauvaise réponse de la question à choix multiple disparaît.",
+  "sayitenglish.quiz.reverse": "Qu'est-ce que ça veut dire ?",
+  "sayitenglish.chat.combo": "%s bonnes réponses d'affilée ! Régénération.",
+  "sayitenglish.chat.combo_gold": "%s bonnes réponses d'affilée ! Cœurs dorés.",
+  "sayitenglish.run.tricky": "Difficiles aussi : %s"
 }

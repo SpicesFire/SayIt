@@ -589,5 +589,13 @@
   "sayitenglish.desc.fade_readings": "Udtalelinjen forsvinder for ord, du kan (to gentagelser bestået). Hold kiggetasten nede for at se den.",
   "sayitenglish.quiz.listen": "Hvilken hørte du?",
   "sayitenglish.quiz.listen_again": "Tryk %s for at høre det igen",
-  "sayitenglish.quiz.bedtime": "Før du sover: tre hurtige spørgsmål om dine ord."
+  "sayitenglish.quiz.bedtime": "Før du sover: tre hurtige spørgsmål om dine ord.",
+  "sayitenglish.rules.reverse_quiz": "Omvendte spørgsmål: %s",
+  "sayitenglish.desc.reverse_quiz": "Nogle multiple choice-spørgsmål går den anden vej: ordet står på det sprog, du lærer, og du vælger, hvad det betyder.",
+  "sayitenglish.rules.quiz_hints": "Hint ved halv tid: %s",
+  "sayitenglish.desc.quiz_hints": "Når halvdelen af tiden er gået, fjernes ét forkert svar i et multiple choice-spørgsmål.",
+  "sayitenglish.quiz.reverse": "Hvad betyder det?",
+  "sayitenglish.chat.combo": "%s rigtige i træk! Regeneration.",
+  "sayitenglish.chat.combo_gold": "%s rigtige i træk! Gyldne hjerter.",
+  "sayitenglish.run.tricky": "Også svære: %s"
 }

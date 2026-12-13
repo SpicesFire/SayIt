@@ -591,5 +591,13 @@
   "sayitenglish.desc.fade_readings": "Lukurivi katoaa sanoista, jotka osaat (kaksi kertausta läpäisty). Pidä kurkistusnäppäintä pohjassa nähdäksesi sen.",
   "sayitenglish.quiz.listen": "Minkä kuulit?",
   "sayitenglish.quiz.listen_again": "Paina %s kuullaksesi uudelleen",
-  "sayitenglish.quiz.bedtime": "Ennen nukkumista: kolme nopeaa kysymystä sanoistasi."
+  "sayitenglish.quiz.bedtime": "Ennen nukkumista: kolme nopeaa kysymystä sanoistasi.",
+  "sayitenglish.rules.reverse_quiz": "Käänteiset kysymykset: %s",
+  "sayitenglish.desc.reverse_quiz": "Osa monivalintakysymyksistä menee toisin päin: sana näkyy opeteltavalla kielellä ja valitset, mitä se tarkoittaa.",
+  "sayitenglish.rules.quiz_hints": "Vihje puolivälissä: %s",
+  "sayitenglish.desc.quiz_hints": "Kun puolet ajasta on kulunut, yksi väärä vastaus poistuu monivalintakysymyksestä.",
+  "sayitenglish.quiz.reverse": "Mitä se tarkoittaa?",
+  "sayitenglish.chat.combo": "%s oikein peräkkäin! Uusiutuminen.",
+  "sayitenglish.chat.combo_gold": "%s oikein peräkkäin! Kultaiset sydämet.",
+  "sayitenglish.run.tricky": "Myös vaikeita: %s"
 }

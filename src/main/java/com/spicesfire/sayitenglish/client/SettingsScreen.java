@@ -195,6 +195,10 @@ public class SettingsScreen extends Screen {
 						() -> c.quiz = next(Config.QUIZ, c.quiz), "quiz", false, false));
 				opts.add(new Opt(() -> Component.translatable("sayitenglish.rules.listen_quiz", onOff(c.listenQuiz)),
 						() -> c.listenQuiz = !c.listenQuiz, "listen_quiz", false, false));
+				opts.add(new Opt(() -> Component.translatable("sayitenglish.rules.reverse_quiz", onOff(c.reverseQuiz)),
+						() -> c.reverseQuiz = !c.reverseQuiz, "reverse_quiz", false, false));
+				opts.add(new Opt(() -> Component.translatable("sayitenglish.rules.quiz_hints", onOff(c.quizHints)),
+						() -> c.quizHints = !c.quizHints, "quiz_hints", false, false));
 				opts.add(new Opt(() -> Component.translatable("sayitenglish.rules.bed_quiz", onOff(c.bedQuiz)),
 						() -> c.bedQuiz = !c.bedQuiz, "bed_quiz", false, false));
 				opts.add(new Opt(() -> Component.translatable("sayitenglish.rules.random", onOff(c.randomLanguage)),
@@ -438,7 +442,12 @@ public class SettingsScreen extends Screen {
 	}
 
 	@Override
-	//? if >=26.1 {
+	//? if >=26.4 {
+	/*public void extractRenderState(GuiGraphicsExtractor g) {
+		super.extractRenderState(g);
+		int mouseX = g.mouseX(), mouseY = g.mouseY();
+		float partialTick = g.partialTicks();
+	*///?} elif >=26.1 {
 	public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
 		super.extractRenderState(g, mouseX, mouseY, partialTick);
 	//?} elif >=1.20.2 {
@@ -492,7 +501,15 @@ public class SettingsScreen extends Screen {
 	}
 
 	// 1.3.6: the themed panel, drawn with the background so the buttons stay on top of it
-	//? if >=26.1 {
+	//? if >=26.4 {
+	/*@Override
+	public void extractBackground(GuiGraphicsExtractor g) {
+		super.extractBackground(g);
+		drawFrame(g);
+	}
+
+	private void drawFrame(GuiGraphicsExtractor g) {
+	*///?} elif >=26.1 {
 	@Override
 	public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
 		super.extractBackground(g, mouseX, mouseY, partialTick);
