@@ -11,7 +11,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.function.Consumer;
@@ -46,6 +48,8 @@ public final class VoskEngine implements SpeechEngine {
 	private Consumer<Guess> sink;
 	/** Stand-in character → the one it replaced in this grammar (Chinese only), so a pick reads as the real word. */
 	private final Map<String, String> swapped = new HashMap<>();
+	/** 1.3.10, Japanese: a grammar phrase as the model was given it ("セン リョク ガン") → the name it stands for. */
+	private final Map<String, String> spelled = new HashMap<>();
 	/** The language the player is learning right now (the model may still be another one while it loads). */
 	private volatile String wanted = "";
 	/** Why the last setup failed: the message shown while {@link Phase#FAILED}. */
@@ -344,7 +348,9 @@ public final class VoskEngine implements SpeechEngine {
 			JsonArray grammar = new JsonArray();
 			Locale locale = Locale.forLanguageTag(request.language());
 			String target = sayable(phrase(request.target(), locale));
-			grammar.add(target);
+			if (!target.isEmpty()) {
+				grammar.add(target);
+			}
 			for (String alt : request.alternatives()) {
 				String p = sayable(phrase(alt, locale));
 				if (!p.isEmpty() && !p.equals(target)) {
@@ -373,7 +379,7 @@ public final class VoskEngine implements SpeechEngine {
 			sink.accept(new Guess(text, full ? -1 : -2));
 		}
 		if (restricted != null && restricted.accept(pcm, length)) {
-			Guess g = withConfidence(restricted.result(), swapped);
+			Guess g = withConfidence(restricted.result(), swapped, "ja".equals(modelLanguage) ? spelled : null);
 			if (g != null) {
 				sink.accept(g);
 			}
@@ -392,10 +398,11 @@ public final class VoskEngine implements SpeechEngine {
 		}
 		sink = null;
 		swapped.clear();
+		spelled.clear();
 	}
 
 	/** The restricted recognizer's pick with its mean word confidence; null for nothing / "[unk]". */
-	private static Guess withConfidence(String json, Map<String, String> swapped) {
+	private static Guess withConfidence(String json, Map<String, String> swapped, Map<String, String> spelled) {
 		try {
 			JsonObject o = JsonParser.parseString(json).getAsJsonObject();
 			String text = o.has("text") ? o.get("text").getAsString().trim() : "";
@@ -414,6 +421,14 @@ public final class VoskEngine implements SpeechEngine {
 					b.append(b.length() > 0 ? " " : "").append(swapped.getOrDefault(w, w));
 				}
 				text = b.toString();
+			}
+			if (spelled != null) {
+				// Japanese: only a whole name counts. The recognizer may also pick some pieces of one ("石 の"), and
+				// those must not pass as "the target with words the model does not know missing"
+				text = spelled.get(text);
+				if (text == null) {
+					return null;
+				}
 			}
 			return n == 0 ? null : new Guess(text, sum / n);
 		} catch (RuntimeException e) {
@@ -443,6 +458,13 @@ public final class VoskEngine implements SpeechEngine {
 	 * into the real characters ({@link #swapped}); the target is swapped first, so its characters win.
 	 */
 	private String sayable(String p) {
+		if ("ja".equals(modelLanguage) && model != null) {
+			String s = spell(p);
+			if (!s.isEmpty()) {
+				spelled.putIfAbsent(s, p);
+			}
+			return s;
+		}
 		if (!com.spicesfire.sayitenglish.Languages.chinese(modelLanguage) || model == null) {
 			return p;
 		}
@@ -464,6 +486,63 @@ public final class VoskEngine implements SpeechEngine {
 			b.append(b.length() > 0 ? " " : "").append(use);
 		}
 		return b.toString();
+	}
+
+	/**
+	 * 1.3.10: Japanese has no spaces, so a whole name ("石の階段") was one word the model does not know, and the
+	 * restricted recognizer heard nothing. Names are cut into dictionary pieces, and a piece the model does not know
+	 * is written with kana words that sound the same (閃緑岩 → "セン リョク ガン"). "" when that is not possible.
+	 */
+	private String spell(String p) {
+		List<String> out = new ArrayList<>();
+		for (Japanese.Piece piece : Japanese.pieces(p)) {
+			if (VoskRaw.known(model, piece.surface())) {
+				out.add(piece.surface());
+				continue;
+			}
+			List<String> kana = kanaWords(piece.kana());
+			if (kana == null) {
+				return "";
+			}
+			out.addAll(kana);
+		}
+		return String.join(" ", out);
+	}
+
+	/** The reading cut into as few kana words the model knows as possible (one-letter ones last); null if it cannot be. */
+	private List<String> kanaWords(String kana) {
+		int n = kana.length();
+		int[] cost = new int[n + 1];
+		int[] from = new int[n + 1];
+		String[] word = new String[n + 1];
+		java.util.Arrays.fill(cost, Integer.MAX_VALUE);
+		cost[0] = 0;
+		for (int i = 0; i < n; i++) {
+			if (cost[i] == Integer.MAX_VALUE) {
+				continue;
+			}
+			for (int j = i + 1; j <= n; j++) {
+				int c = cost[i] + (j - i == 1 ? 3 : 1);
+				if (c >= cost[j]) {
+					continue;
+				}
+				String k = kana.substring(i, j);
+				String w = VoskRaw.known(model, k) ? k : Japanese.toHiragana(k);
+				if (w.equals(k) || VoskRaw.known(model, w)) {
+					cost[j] = c;
+					from[j] = i;
+					word[j] = w;
+				}
+			}
+		}
+		if (cost[n] == Integer.MAX_VALUE) {
+			return null;
+		}
+		List<String> out = new ArrayList<>();
+		for (int j = n; j > 0; j = from[j]) {
+			out.add(0, word[j]);
+		}
+		return out;
 	}
 
 	private String standIn(Iterable<String> candidates) {

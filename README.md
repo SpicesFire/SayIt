@@ -39,6 +39,9 @@ SayIt is a free Minecraft Java Edition mod that turns everyday gameplay into lan
 - Answer time from 8 to 30 seconds, or no timer with 3 tries. Pause any time with `B`.
 - Daily streak with rewards, 10 advancements.
 
+**New in 1.3.10**
+- Japanese: speech recognition hears item names much better, every item name shows its reading, and diorite can be passed by voice.
+
 **New in 1.3.9**
 - Minecraft 26.4 for Fabric, Forge and NeoForge.
 - Reverse questions: see and hear the word in the language you're learning, pick what it means. Halfway through, one wrong answer is taken away.
@@ -73,19 +76,19 @@ Get the jar for your loader and Minecraft version from the **[latest release](ht
 
 | Loader | Minecraft | Java | File |
 |---|---|---|---|
-| Fabric | 26.4 | 25 | `sayitenglish-fabric-26.4-1.3.9.jar` |
-| Fabric | 26.3 | 25 | `sayitenglish-fabric-26.3-1.3.9.jar` |
-| Fabric | 26.2 | 25 | `sayitenglish-fabric-26.2-1.3.9.jar` |
-| Fabric | 26.1.2 | 25 | `sayitenglish-fabric-26.1.2-1.3.9.jar` |
-| Fabric | 1.21.11 | 21 | `sayitenglish-fabric-1.21.11-1.3.9.jar` |
-| Fabric | 1.21.10 | 21 | `sayitenglish-fabric-1.21.10-1.3.9.jar` |
-| Fabric | 1.20.1 | 17 | `sayitenglish-fabric-1.20.1-1.3.9.jar` |
-| Forge | 26.4 | 25 | `sayitenglish-forge-26.4-1.3.9.jar` |
-| Forge | 26.3 | 25 | `sayitenglish-forge-26.3-1.3.9.jar` |
-| Forge | 1.20.1 | 17 | `sayitenglish-forge-1.20.1-1.3.9.jar` |
-| NeoForge | 26.4 | 25 | `sayitenglish-neoforge-26.4-1.3.9.jar` |
-| NeoForge | 26.3 | 25 | `sayitenglish-neoforge-26.3-1.3.9.jar` |
-| NeoForge | 1.21.1 | 21 | `sayitenglish-neoforge-1.21.1-1.3.9.jar` |
+| Fabric | 26.4 | 25 | `sayitenglish-fabric-26.4-1.3.10.jar` |
+| Fabric | 26.3 | 25 | `sayitenglish-fabric-26.3-1.3.10.jar` |
+| Fabric | 26.2 | 25 | `sayitenglish-fabric-26.2-1.3.10.jar` |
+| Fabric | 26.1.2 | 25 | `sayitenglish-fabric-26.1.2-1.3.10.jar` |
+| Fabric | 1.21.11 | 21 | `sayitenglish-fabric-1.21.11-1.3.10.jar` |
+| Fabric | 1.21.10 | 21 | `sayitenglish-fabric-1.21.10-1.3.10.jar` |
+| Fabric | 1.20.1 | 17 | `sayitenglish-fabric-1.20.1-1.3.10.jar` |
+| Forge | 26.4 | 25 | `sayitenglish-forge-26.4-1.3.10.jar` |
+| Forge | 26.3 | 25 | `sayitenglish-forge-26.3-1.3.10.jar` |
+| Forge | 1.20.1 | 17 | `sayitenglish-forge-1.20.1-1.3.10.jar` |
+| NeoForge | 26.4 | 25 | `sayitenglish-neoforge-26.4-1.3.10.jar` |
+| NeoForge | 26.3 | 25 | `sayitenglish-neoforge-26.3-1.3.10.jar` |
+| NeoForge | 1.21.1 | 21 | `sayitenglish-neoforge-1.21.1-1.3.10.jar` |
 
 SayIt is also waiting for file review on CurseForge.
 

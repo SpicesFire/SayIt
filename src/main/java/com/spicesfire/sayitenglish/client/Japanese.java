@@ -48,7 +48,7 @@ public final class Japanese {
 			// the dictionary is read when the tokenizer is made: a second or two, so off the game thread
 			Class<?> tk = Class.forName("com.atilika.kuromoji.ipadic.Tokenizer", true, Japanese.class.getClassLoader());
 			Class<?> token = Class.forName("com.atilika.kuromoji.ipadic.Token", true, Japanese.class.getClassLoader());
-			Object instance = tk.getConstructor().newInstance();
+			Object instance = withOurWords(tk);
 			tokenize = tk.getMethod("tokenize", String.class);
 			surface = token.getMethod("getSurface");
 			reading = token.getMethod("getReading");
@@ -61,6 +61,41 @@ public final class Japanese {
 		} catch (Throwable e) {
 			SayIt.LOGGER.warn("Japanese readings unavailable: {}", e.toString());
 		}
+	}
+
+	/**
+	 * The tokenizer with our own word list (assets/sayitenglish/japanese_words.csv) on top of IPADIC, which does not
+	 * know some Minecraft words (閃緑岩 came out as "閃 midori iwa": no reading line, and the right answer never passed)
+	 * and reads others wrong. Without the list if it cannot be read.
+	 */
+	private static Object withOurWords(Class<?> tk) throws ReflectiveOperationException {
+		try (java.io.InputStream in = Japanese.class.getResourceAsStream("/assets/" + SayIt.MOD_ID + "/japanese_words.csv")) {
+			if (in != null) {
+				Class<?> builder = Class.forName(tk.getName() + "$Builder", true, tk.getClassLoader());
+				Object b = builder.getConstructor().newInstance();
+				builder.getMethod("userDictionary", java.io.InputStream.class).invoke(b, in);
+				return builder.getMethod("build").invoke(b);
+			}
+			SayIt.LOGGER.warn("Japanese word list missing");
+		} catch (IOException | ReflectiveOperationException e) {
+			SayIt.LOGGER.warn("Japanese word list not used: {}", e.toString());
+		}
+		return tk.getConstructor().newInstance();
+	}
+
+	/**
+	 * Words of one character that are read wrong when they stand alone. They cannot go in the word list: there they
+	 * would also be cut out of longer words (金 of 金塊, 土 of 粘土).
+	 */
+	private static final Map<String, String> ALONE = Map.of("金", "キン", "土", "ツチ", "的", "マト");
+
+	/** A dictionary piece's reading, or null when it has none. */
+	private static String readingOf(Object token) throws ReflectiveOperationException {
+		String r = ALONE.get((String) surface.invoke(token));
+		if (r == null) {
+			r = (String) reading.invoke(token);
+		}
+		return r == null || r.equals("*") ? null : r;
 	}
 
 	/** Versions before 1.3.3 copied the two jars to config/sayitenglish/kuromoji: they are not needed any more. */
@@ -100,8 +135,8 @@ public final class Japanese {
 			StringBuilder b = new StringBuilder();
 			try {
 				for (Object t : (List<?>) tokenize.invoke(tk, s)) {
-					String r = (String) reading.invoke(t);
-					b.append(r == null || r.equals("*") ? (String) surface.invoke(t) : r);
+					String r = readingOf(t);
+					b.append(r == null ? (String) surface.invoke(t) : r);
 				}
 			} catch (ReflectiveOperationException e) {
 				return toKatakana(s);
@@ -222,8 +257,8 @@ public final class Japanese {
 		try {
 			for (Object t : (List<?>) tokenize.invoke(tk, text)) {
 				String s = (String) surface.invoke(t);
-				String r = (String) reading.invoke(t);
-				String piece = hasKanji(s) && r != null && !r.equals("*") ? toHiragana(toKatakana(r)) : s;
+				String r = readingOf(t);
+				String piece = hasKanji(s) && r != null ? toHiragana(toKatakana(r)) : s;
 				if (spaced && b.length() > 0 && !piece.isBlank()) {
 					b.append(' ');
 				}
@@ -233,6 +268,31 @@ public final class Japanese {
 			return toHiragana(katakana(text));
 		}
 		return b.toString();
+	}
+
+	/** One dictionary piece as written and its reading in katakana. */
+	record Piece(String surface, String kana) {
+	}
+
+	/** The text cut into dictionary pieces (for the speech model, which knows words, not whole names); empty while loading. */
+	static List<Piece> pieces(String text) {
+		Object tk = tokenizer;
+		List<Piece> out = new ArrayList<>();
+		if (tk == null) {
+			return out;
+		}
+		try {
+			for (Object t : (List<?>) tokenize.invoke(tk, text)) {
+				String s = ((String) surface.invoke(t)).trim();
+				if (s.codePoints().anyMatch(Character::isLetterOrDigit)) {
+					String r = readingOf(t);
+					out.add(new Piece(s, toKatakana(r == null ? s : r)));
+				}
+			}
+		} catch (ReflectiveOperationException e) {
+			out.clear();
+		}
+		return out;
 	}
 
 	static List<Word> words(String text) {
@@ -245,8 +305,8 @@ public final class Japanese {
 		try {
 			for (Object t : (List<?>) tokenize.invoke(tk, text)) {
 				String s = (String) surface.invoke(t);
-				String r = (String) reading.invoke(t);
-				String w = toKatakana(r == null || r.equals("*") ? s : r).trim();
+				String r = readingOf(t);
+				String w = toKatakana(r == null ? s : r).trim();
 				if (w.isEmpty()) {
 					continue;
 				}
@@ -268,7 +328,7 @@ public final class Japanese {
 		return out.isEmpty() ? List.of(new Word(katakana(text), false)) : out;
 	}
 
-	private static String toHiragana(String katakana) {
+	static String toHiragana(String katakana) {
 		StringBuilder b = new StringBuilder();
 		for (int cp : katakana.codePoints().toArray()) {
 			b.appendCodePoint(cp >= 0x30A1 && cp <= 0x30F6 ? cp - 0x60 : cp);
