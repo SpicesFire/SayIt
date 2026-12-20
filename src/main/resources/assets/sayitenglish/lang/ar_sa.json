@@ -150,6 +150,8 @@
   "sayitenglish.s.drink.1": "كنت عطشانًا.",
   "sayitenglish.s.cook.0": "أنا أطبخ: %s.",
   "sayitenglish.s.cook.1": "العشاء سيكون جاهزًا قريبًا.",
+  "sayitenglish.s.smelt.0": "صنعت في الفرن: %s.",
+  "sayitenglish.s.smelt.1": "أخرجت من الفرن: %s.",
   "sayitenglish.s.chest.0": "أنا أفتح الصندوق.",
   "sayitenglish.s.chest.1": "ماذا يوجد في الداخل؟",
   "sayitenglish.s.wake.0": "صباح الخير!",

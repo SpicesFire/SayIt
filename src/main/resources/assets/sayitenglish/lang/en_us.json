@@ -150,6 +150,8 @@
   "sayitenglish.s.drink.1": "I was thirsty.",
   "sayitenglish.s.cook.0": "I am cooking %s.",
   "sayitenglish.s.cook.1": "Dinner is almost ready.",
+  "sayitenglish.s.smelt.0": "I made %s in the furnace.",
+  "sayitenglish.s.smelt.1": "I took %s out of the furnace.",
   "sayitenglish.s.chest.0": "I am opening the chest.",
   "sayitenglish.s.chest.1": "What is inside?",
   "sayitenglish.s.wake.0": "Good morning!",

@@ -31,13 +31,15 @@ final class Actions {
 	private Actions() {
 	}
 
-	static final String[] STEMS = {"swim", "sprint", "climb", "glide", "horse", "boat", "minecart", "eat", "drink", "cook",
+	static final String[] STEMS = {"swim", "sprint", "climb", "glide", "horse", "boat", "minecart", "eat", "drink", "cook", "smelt",
 			"chest", "wake", "place", "break", "meet", "give"};
 	private static final Set<String> STEM_SET = Set.of(STEMS);
 
 	/** Client → server: "I know action sentences" (bit 1) and "I want them" (bit 2), sent as a Result with this id. */
 	static final int FEATURES_ID = Packets.FEATURES_ID;
 	static final int KNOWS = 1, WANTS = 2;
+	/** 1.3.12: the client has the furnace sentences too (an older client would show their raw key). */
+	static final int KNOWS_SMELT = Packets.KNOWS_SMELT;
 
 	private static final long GAP = 90 * 20L, SAME = 10 * 60 * 20L, WINDOW = 15 * 60 * 20L;
 	private static final int PER_WINDOW = 5;
@@ -204,5 +206,22 @@ final class Actions {
 		String path = ChallengeManager.itemId(item);
 		path = path.substring(path.indexOf(':') + 1);
 		return path.startsWith("cooked_") || path.equals("baked_potato") || path.equals("dried_kelp");
+	}
+
+	private static final Set<String> SMELTED = Set.of("netherite_scrap", "iron_nugget", "gold_nugget", "copper_nugget", "glass",
+			"stone", "smooth_stone", "smooth_sandstone", "smooth_red_sandstone", "smooth_quartz", "smooth_basalt", "brick",
+			"nether_brick", "resin_brick", "terracotta", "charcoal");
+	private static final Set<String> CRACKED = Set.of("cracked_stone_bricks", "cracked_deepslate_bricks", "cracked_deepslate_tiles",
+			"cracked_nether_bricks", "cracked_polished_blackstone_bricks");
+
+	/**
+	 * 1.3.12: things that are really made in a furnace: metal, glass, bricks, stone. Anything else taken while a furnace
+	 * is open keeps the ordinary "I made …" sentence, which is never wrong (it may have been crafted a second earlier).
+	 */
+	static boolean smelted(Item item) {
+		String path = ChallengeManager.itemId(item);
+		path = path.substring(path.indexOf(':') + 1);
+		return SMELTED.contains(path) || CRACKED.contains(path) || path.endsWith("_glazed_terracotta")
+				|| path.endsWith("_ingot") && !path.equals("netherite_ingot");
 	}
 }

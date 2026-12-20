@@ -75,6 +75,8 @@ public final class Packets {
 	 * challenge means "skipped" (the learned language has no such sentence): nothing is kept or punished.
 	 */
 	public static final int FEATURES_ID = -2026;
+	/** Bit of the features result: this client has the furnace sentences (1.3.12). */
+	public static final int KNOWS_SMELT = 4;
 	/**
 	 * 1.3.0: a {@link Result} with this id carries an operator's pass score (Settings › difficulty presets) to the server,
 	 * which puts it into every challenge. Sent this way, not as a new packet, so an older server just ignores it.

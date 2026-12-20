@@ -862,7 +862,10 @@ public final class ChallengeManager {
 				if (e.getValue() > s.crafted.getOrDefault(e.getKey(), 0)) {
 					// taking food out of a furnace counts as crafting it: with action sentences on, it is cooking
 					boolean cook = actions && furnace && Actions.cooked(e.getKey());
-					events.add(new Event(cook ? "cook" : "craft", "item:" + itemId(e.getKey())));
+					// 1.3.12: metal, glass or bricks out of a furnace; while that sentence rests, the ordinary one is asked
+					boolean smelt = actions && furnace && (s.actions.features & Actions.KNOWS_SMELT) != 0
+							&& Actions.smelted(e.getKey()) && Actions.ready(s.actions, "smelt", now);
+					events.add(new Event(cook ? "cook" : smelt ? "smelt" : "craft", "item:" + itemId(e.getKey())));
 				}
 			}
 		}

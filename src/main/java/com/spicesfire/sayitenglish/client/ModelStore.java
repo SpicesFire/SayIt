@@ -98,7 +98,7 @@ final class ModelStore {
 					Files.createDirectories(dir);
 					Path zip = dir.resolve(l.voskModel() + ".zip.part");
 					fetch(url, zip, l.code());
-					VoskEngine.unzipModel(zip, dir, l.voskModel());
+					ModelFiles.unpackVosk(zip, dir, l.voskModel());
 					Files.deleteIfExists(zip);
 					Files.writeString(dir.resolve(l.voskModel()).resolve(".sayitenglish-ok"), "ok");
 				} else {
@@ -108,6 +108,9 @@ final class ModelStore {
 					Path file = dir.resolve("whisper-" + l.code() + "-" + name);
 					Path part = file.resolveSibling(file.getFileName() + ".part");
 					fetch(url, part, l.code());
+					if (!ModelFiles.whisper(part)) {
+						throw new IOException("the download is not a Whisper model");
+					}
 					Files.move(part, file, StandardCopyOption.REPLACE_EXISTING);
 					Files.writeString(file.resolveSibling(file.getFileName() + ".url"), url);
 				}

@@ -18,9 +18,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.stream.Stream;
 
-import org.apache.commons.compress.archivers.tar.TarArchiveEntry;
-import org.apache.commons.compress.archivers.tar.TarArchiveInputStream;
-import org.apache.commons.compress.compressors.bzip2.BZip2CompressorInputStream;
 
 import com.spicesfire.sayitenglish.Config;
 import com.spicesfire.sayitenglish.SayIt;
@@ -216,7 +213,7 @@ final class Piper {
 	private static volatile String loadError;
 
 	/**
-	 * Copies sherpa-onnx's native libraries out of the mod jar into SayIt's folder (once per version) and tells
+	 * Copies sherpa-onnx's native libraries out of the mod jar into SayIt's natives folder and tells
 	 * sherpa-onnx to load them from there, so it never depends on how the mod loader opens jars.
 	 */
 	private static synchronized boolean loadNative() {
@@ -228,26 +225,18 @@ final class Piper {
 		}
 		try {
 			String plat = platform();
-			Path dir = models().resolve("sherpa-onnx-" + SHERPA_VERSION).resolve(plat);
-			Files.createDirectories(dir);
-			for (String lib : new String[] {"onnxruntime", "sherpa-onnx-jni"}) {
-				String file = System.mapLibraryName(lib);
-				Path out = dir.resolve(file);
-				try (InputStream in = Piper.class.getResourceAsStream("/sherpa-onnx/native/" + plat + "/" + file)) {
-					if (in == null) {
-						throw new IOException("missing " + file + " for " + plat + " in the mod jar");
-					}
-					byte[] bytes = in.readAllBytes();
-					if (!Files.exists(out) || Files.size(out) != bytes.length) {
-						Path part = dir.resolve(file + ".part");
-						Files.write(part, bytes);
-						Files.move(part, out, StandardCopyOption.REPLACE_EXISTING);
-					}
-				}
-			}
+			// 1.3.11: a folder of its own, outside the models, with nothing in it but the two libraries from the jar
+			Path dir = models().resolveSibling("natives").resolve("sherpa-onnx-" + SHERPA_VERSION).resolve(plat);
+			ModelFiles.nativeLibraries(dir, "/sherpa-onnx/native/" + plat + "/",
+					java.util.List.of(System.mapLibraryName("onnxruntime"), System.mapLibraryName("sherpa-onnx-jni")));
 			System.setProperty("sherpa_onnx.native.path", dir.toAbsolutePath().toString());
 			com.k2fsa.sherpa.onnx.LibraryUtils.load();
 			loaded = true;
+			try {
+				ModelFiles.deleteTree(models().resolve("sherpa-onnx-" + SHERPA_VERSION)); // where 1.3.7-1.3.10 kept them
+			} catch (IOException e) {
+				SayIt.LOGGER.info("The old library folder could not be removed: {}", e.toString());
+			}
 			return true;
 		} catch (Throwable t) {
 			loadError = t.toString();
@@ -532,50 +521,15 @@ final class Piper {
 		t.start();
 	}
 
-	/** Unpacks the .tar.bz2 into the voice's folder (its top folder dropped), into a new folder first. */
+	/** Unpacks the voice's files out of the .tar.bz2 (only those, see {@link ModelFiles}), into a new folder first. */
 	private static void unpack(Path archive, Path into) throws IOException {
-		Path tmp = into.resolveSibling(into.getFileName() + ".unpack");
-		deleteTree(tmp);
-		Files.createDirectories(tmp);
-		Path root = tmp.toAbsolutePath().normalize();
-		try (TarArchiveInputStream in = new TarArchiveInputStream(new BZip2CompressorInputStream(
-				new java.io.BufferedInputStream(Files.newInputStream(archive), 1 << 16)))) {
-			TarArchiveEntry e;
-			while ((e = (TarArchiveEntry) in.getNextEntry()) != null) { // commons-compress 1.21 (MC 1.20.1) returns ArchiveEntry
-				String name = e.getName();
-				int slash = name.indexOf('/');
-				if (slash < 0 || slash == name.length() - 1) {
-					continue; // the top folder itself
-				}
-				Path out = root.resolve(name.substring(slash + 1)).normalize();
-				if (!out.startsWith(root)) {
-					throw new IOException("bad entry " + name);
-				}
-				if (e.isDirectory()) {
-					Files.createDirectories(out);
-				} else if (e.isFile()) {
-					Files.createDirectories(out.getParent());
-					Files.copy(in, out, StandardCopyOption.REPLACE_EXISTING);
-				}
-			}
-		}
+		Path tmp = ModelFiles.unpackVoice(archive, into);
 		if (model(tmp) == null) {
-			deleteTree(tmp);
+			ModelFiles.deleteTree(tmp);
 			throw new IOException("no voice model in " + archive.getFileName());
 		}
-		deleteTree(into);
+		ModelFiles.deleteTree(into);
 		Files.move(tmp, into);
-	}
-
-	private static void deleteTree(Path p) throws IOException {
-		if (!Files.exists(p)) {
-			return;
-		}
-		try (Stream<Path> s = Files.walk(p)) {
-			for (Path q : s.sorted(java.util.Comparator.reverseOrder()).toList()) {
-				Files.deleteIfExists(q);
-			}
-		}
 	}
 
 	/** Downloads to a .part file and only then puts it in place. */

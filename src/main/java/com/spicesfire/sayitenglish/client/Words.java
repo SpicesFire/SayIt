@@ -799,10 +799,14 @@ public final class Words {
 		return new Prompt(said, local, icon, focus, template);
 	}
 
-	/** "Wooden Pickaxe" → "a wooden pickaxe"; "Oak Planks" → "oak planks"; "Apple" → "an apple". */
+	/** Furnace materials that take no article in English ("I made glass", not "a glass"). */
+	private static final java.util.Set<String> NO_ARTICLE = java.util.Set.of("glass", "charcoal", "stone", "smooth stone",
+			"smooth sandstone", "smooth red sandstone", "smooth basalt", "netherite scrap");
+
+	/** "Wooden Pickaxe" → "a wooden pickaxe"; "Oak Planks" → "oak planks"; "Apple" → "an apple"; "Glass" → "glass". */
 	static String withArticle(String name) {
 		String n = name.toLowerCase(Locale.ROOT);
-		if (n.endsWith("s") && !n.endsWith("ss")) {
+		if (n.endsWith("s") && !n.endsWith("ss") || NO_ARTICLE.contains(n) || n.endsWith("terracotta")) {
 			return n;
 		}
 		return ("aeiou".indexOf(n.isEmpty() ? 'x' : n.charAt(0)) >= 0 ? "an " : "a ") + n;

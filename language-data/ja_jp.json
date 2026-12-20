@@ -150,6 +150,8 @@
   "sayitenglish.s.drink.1": "喉が渇いていました。",
   "sayitenglish.s.cook.0": "%sを料理しています。",
   "sayitenglish.s.cook.1": "夕食はもうすぐできます。",
+  "sayitenglish.s.smelt.0": "かまどで%sを作りました。",
+  "sayitenglish.s.smelt.1": "かまどから%sを取り出しました。",
   "sayitenglish.s.chest.0": "チェストを開けています。",
   "sayitenglish.s.chest.1": "中に何がありますか？",
   "sayitenglish.s.wake.0": "おはようございます！",

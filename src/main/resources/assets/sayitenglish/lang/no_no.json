@@ -150,6 +150,8 @@
   "sayitenglish.s.drink.1": "Jeg var tørst.",
   "sayitenglish.s.cook.0": "Jeg lager mat: %s.",
   "sayitenglish.s.cook.1": "Middagen er nesten klar.",
+  "sayitenglish.s.smelt.0": "Jeg laget i ovnen: %s.",
+  "sayitenglish.s.smelt.1": "Jeg tok ut av ovnen: %s.",
   "sayitenglish.s.chest.0": "Jeg åpner kisten.",
   "sayitenglish.s.chest.1": "Hva er det inni?",
   "sayitenglish.s.wake.0": "God morgen!",

@@ -19,7 +19,7 @@ SayIt is a free Minecraft Java Edition mod that turns everyday gameplay into lan
 **Learn by speaking**
 - Say the name of every new item, block and creature in the language you're learning. Typing (`Y`) and multiple choice work too, so a microphone is optional.
 - Pronunciation score from 0 to 100%. Letters you didn't say clearly turn red. A light accent still passes.
-- Short sentences while you play: crafting, fighting, sleeping, trading or entering the Nether ask a sentence. Numbers, colours and biome names come up too.
+- Short sentences while you play: crafting, smelting, fighting, sleeping, trading or entering the Nether ask a sentence. Numbers, colours and biome names come up too.
 - Three levels: Beginner (item names), Intermediate (plus places, numbers, colours, creatures) and Advanced (sentences too).
 
 **Remember what you learn**
@@ -38,6 +38,10 @@ SayIt is a free Minecraft Java Edition mod that turns everyday gameplay into lan
 - Hard mode (learn or die): 1, 3 or 5 wrong answers in a row and you die.
 - Answer time from 8 to 30 seconds, or no timer with 3 tries. Pause any time with `B`.
 - Daily streak with rewards, 10 advancements.
+
+**New in 1.3.12**
+- Furnace sentences in all 32 languages: take metal, glass, bricks or stone out of a furnace and say it, like "I made glass in the furnace."
+- Safer model files: only the files a model is made of are unpacked from a download, and the mod's own libraries are kept apart from the models and checked before they load.
 
 **New in 1.3.10**
 - Japanese: speech recognition hears item names much better, every item name shows its reading, and diorite can be passed by voice.
@@ -76,19 +80,19 @@ Get the jar for your loader and Minecraft version from the **[latest release](ht
 
 | Loader | Minecraft | Java | File |
 |---|---|---|---|
-| Fabric | 26.4 | 25 | `sayitenglish-fabric-26.4-1.3.10.jar` |
-| Fabric | 26.3 | 25 | `sayitenglish-fabric-26.3-1.3.10.jar` |
-| Fabric | 26.2 | 25 | `sayitenglish-fabric-26.2-1.3.10.jar` |
-| Fabric | 26.1.2 | 25 | `sayitenglish-fabric-26.1.2-1.3.10.jar` |
-| Fabric | 1.21.11 | 21 | `sayitenglish-fabric-1.21.11-1.3.10.jar` |
-| Fabric | 1.21.10 | 21 | `sayitenglish-fabric-1.21.10-1.3.10.jar` |
-| Fabric | 1.20.1 | 17 | `sayitenglish-fabric-1.20.1-1.3.10.jar` |
-| Forge | 26.4 | 25 | `sayitenglish-forge-26.4-1.3.10.jar` |
-| Forge | 26.3 | 25 | `sayitenglish-forge-26.3-1.3.10.jar` |
-| Forge | 1.20.1 | 17 | `sayitenglish-forge-1.20.1-1.3.10.jar` |
-| NeoForge | 26.4 | 25 | `sayitenglish-neoforge-26.4-1.3.10.jar` |
-| NeoForge | 26.3 | 25 | `sayitenglish-neoforge-26.3-1.3.10.jar` |
-| NeoForge | 1.21.1 | 21 | `sayitenglish-neoforge-1.21.1-1.3.10.jar` |
+| Fabric | 26.4 | 25 | `sayitenglish-fabric-26.4-1.3.12.jar` |
+| Fabric | 26.3 | 25 | `sayitenglish-fabric-26.3-1.3.12.jar` |
+| Fabric | 26.2 | 25 | `sayitenglish-fabric-26.2-1.3.12.jar` |
+| Fabric | 26.1.2 | 25 | `sayitenglish-fabric-26.1.2-1.3.12.jar` |
+| Fabric | 1.21.11 | 21 | `sayitenglish-fabric-1.21.11-1.3.12.jar` |
+| Fabric | 1.21.10 | 21 | `sayitenglish-fabric-1.21.10-1.3.12.jar` |
+| Fabric | 1.20.1 | 17 | `sayitenglish-fabric-1.20.1-1.3.12.jar` |
+| Forge | 26.4 | 25 | `sayitenglish-forge-26.4-1.3.12.jar` |
+| Forge | 26.3 | 25 | `sayitenglish-forge-26.3-1.3.12.jar` |
+| Forge | 1.20.1 | 17 | `sayitenglish-forge-1.20.1-1.3.12.jar` |
+| NeoForge | 26.4 | 25 | `sayitenglish-neoforge-26.4-1.3.12.jar` |
+| NeoForge | 26.3 | 25 | `sayitenglish-neoforge-26.3-1.3.12.jar` |
+| NeoForge | 1.21.1 | 21 | `sayitenglish-neoforge-1.21.1-1.3.12.jar` |
 
 SayIt is also waiting for file review on CurseForge.
 
@@ -137,7 +141,7 @@ The full source is in this repository (Stonecutter, one source tree for every lo
 
 ## Help with the languages
 
-The texts SayIt shows and the sentences it asks you to say are open here, for all 24 languages: **[language-data](language-data/)**. Found a mistake or a clumsy phrase? Propose a fix, the guide is in that folder.
+The texts SayIt shows and the sentences it asks you to say are open here, for all 32 languages: **[language-data](language-data/)**. Found a mistake or a clumsy phrase? Propose a fix, the guide is in that folder.
 
 ---
 

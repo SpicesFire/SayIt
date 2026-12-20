@@ -215,6 +215,10 @@ public final class LocalWhisperEngine implements SpeechEngine {
 				}
 			}
 		}
+		if (!ModelFiles.whisper(part)) {
+			Files.deleteIfExists(part);
+			throw new IOException("the download is not a Whisper model");
+		}
 		Files.move(part, file, StandardCopyOption.REPLACE_EXISTING);
 	}
 

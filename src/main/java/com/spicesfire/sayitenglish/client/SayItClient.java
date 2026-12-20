@@ -292,7 +292,8 @@ public final class SayItClient {
 	/** Tells the server this client knows action sentences, and whether the player wants them (an older server ignores it). */
 	public static void sendFeatures() {
 		if (ClientPlatform.I.serverHasChannel(Packets.Result.TYPE)) {
-			ClientPlatform.I.sendToServer(new Packets.Result(Packets.FEATURES_ID, 1 | (Config.get().actions ? 2 : 0), "features"));
+			ClientPlatform.I.sendToServer(new Packets.Result(Packets.FEATURES_ID,
+					1 | (Config.get().actions ? 2 : 0) | Packets.KNOWS_SMELT, "features"));
 		}
 	}
 
