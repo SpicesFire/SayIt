@@ -66,13 +66,12 @@ SayIt is a free Minecraft Java Edition mod that turns everyday gameplay into lan
 
 Other Minecraft language mods, as of December 2026:
 
-| | SayIt | LinguaCraft | LanguageCraft | Learn or Die |
-|---|---|---|---|---|
-| Loaders | Fabric, Forge, NeoForge | Fabric | Fabric | Fabric, NeoForge |
-| Minecraft | 1.20.1, 1.21.1, 1.21.10, 1.21.11, 26.1.2, 26.2, 26.3, 26.4 | 1.20.1, 1.21.1, 26.3 | 1.21.1 | 1.21.1, 26.3 |
-| Languages | 32, all in one jar | 23 (51 in its 1.3.0 pre-release) | 14 | 8, one jar per language |
-| Answer by voice | Yes, offline (Vosk + whisper.cpp), model downloads by itself | Yes, offline (Vosk) | Yes, offline (Vosk), model installed by hand | Optional beta, about 1.5 GB download |
-| Server side | Built in (races, crown, server rules) | With the LinguaCraft Server add-on | Client only | Client only |
+| | SayIt | Say It Right | LinguaCraft | LanguageCraft | Learn or Die |
+|---|---|---|---|---|---|
+| Loaders | Fabric, Forge, NeoForge | Fabric, Forge, NeoForge | Fabric | Fabric | Fabric, NeoForge |
+| Minecraft | 1.20.1 to 26.4 (13 jars) | 1.20.1 to 26.3 | 1.20.1, 1.21.1, 26.3 | 1.21.1 | 1.21.1, 26.4 |
+| Languages | 32, all in one jar | 27 | 23 (51 in its 1.3.0 pre-release) | 14 | 9, one jar per language |
+| Answer by voice | Yes, offline (Vosk + whisper.cpp), model downloads in game after you agree | Yes, offline (Vosk + Whisper), models installed in game | Yes, offline (Vosk) | Yes, offline (Vosk), model installed by hand | Optional beta, about 1.5 GB download |
 
 ## Download
 
