@@ -29,6 +29,16 @@ public final class Speaker {
 
 	private static volatile boolean speaking;
 	private static volatile long quietUntil;
+	/**
+	 * 1.3.13: is the line being read a question's own word? And a question's word that came while something else was
+	 * being read ({text, language}): it is read right after, so a listening question is never left silent and the
+	 * teacher never says an older word (a held item, a sentence) over the new question.
+	 */
+	private static volatile boolean questionNow;
+	private static volatile String[] queued;
+	/** 1.3.13: the last line read to its end, and how many lines a new question stopped (for the test world). */
+	public static volatile String lastRead = "";
+	public static volatile int cutCount;
 	private static volatile String macVoices;
 
 	/** Installed voices per language code, filled in the background by {@link #loadVoices}. */
@@ -130,21 +140,68 @@ public final class Speaker {
 		speak(text, language, false, chosen(language), true);
 	}
 
+	/** 1.3.13: a new question starts: whatever else the teacher is saying stops (it is about something older). */
+	static void newQuestion() {
+		synchronized (LOCK) {
+			queued = null;
+			if (speaking && !questionNow) {
+				WavPlayer.cut = true;
+			}
+		}
+	}
+
+	/** 1.3.13: speaking, questionNow, queued and WavPlayer.cut change together, under this lock. */
+	private static final Object LOCK = new Object();
+
 	private static void speak(String text, String language, boolean slow, String voice, boolean question) {
-		if (text == null || text.isBlank() || speaking) {
+		if (text == null || text.isBlank()) {
 			return;
 		}
-		speaking = true;
+		synchronized (LOCK) {
+			if (speaking) {
+				if (question) {
+					queued = new String[] {text, language};
+					if (!questionNow) {
+						WavPlayer.cut = true;
+					}
+				}
+				return;
+			}
+			speaking = true;
+			questionNow = question;
+			WavPlayer.cut = false;
+		}
 		Thread t = new Thread(() -> {
 			String result;
 			try {
 				result = run(text, language, slow, voice == null ? "" : voice);
+				if (WavPlayer.cut) {
+					cutCount++;
+				} else if (result.isEmpty()) {
+					lastRead = text;
+				}
 			} catch (Throwable e) {
 				SayIt.LOGGER.warn("Could not read the word aloud: {}", e.toString());
 				result = "error";
 			} finally {
-				speaking = false;
-				quietUntil = System.currentTimeMillis() + 900; // room echo
+				String[] next;
+				synchronized (LOCK) {
+					// cut is cleared here: left set, it silenced the next sound (the player's own echo) as well
+					questionNow = false;
+					next = queued;
+					queued = null;
+					WavPlayer.cut = false;
+					quietUntil = System.currentTimeMillis() + 900; // room echo
+					speaking = false;
+				}
+				if (next != null) {
+					// still the question on screen? then its word is read now
+					Minecraft.getInstance().execute(() -> {
+						if (ChallengeSession.current != null && ChallengeSession.prompt != null && next[0].equals(ChallengeSession.prompt.target())) {
+							sayQuestion(next[0], next[1]);
+						}
+					});
+				}
 			}
 			lastProblem = null;
 			if (result.isEmpty()) {

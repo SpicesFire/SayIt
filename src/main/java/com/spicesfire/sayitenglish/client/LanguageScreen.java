@@ -29,7 +29,7 @@ public class LanguageScreen extends Screen {
 	@Override
 	protected void init() {
 		int n = Languages.ALL.size();
-		// 1.3.5: 32 languages: four columns where the window is wide enough, otherwise three shorter rows
+		// 1.3.5: 32 languages (33 since 1.3.13): four columns where the window is wide enough, otherwise three shorter rows
 		int cols = n > 27 && this.width >= 440 ? 4 : n > 12 ? 3 : 2;
 		int h = n > 27 && cols == 3 ? 18 : 20, gap = n > 18 ? 2 : n > 15 ? 4 : 6;
 		// narrower buttons on small screens (GUI scale 5 on a Mac is only ~409 wide): a button that reaches past
@@ -37,6 +37,18 @@ public class LanguageScreen extends Screen {
 		int w = Math.max(60, Math.min(140, (this.width - 8 - (cols - 1) * gap) / cols));
 		int x0 = this.width / 2 - (cols * w + (cols - 1) * gap) / 2;
 		int rows = (n + cols - 1) / cols;
+		// 1.3.13: the default 854x480 window (427x240 at GUI scale 2) had 11 rows of three and no room for the
+		// cancel button: four narrower columns when three do not fit in height, then shorter buttons
+		int room = this.height - (previous != null ? 34 : 4) - 4;
+		if (rows * (h + gap) > room && cols == 3 && n > 12 && this.width >= 4 * 60 + 8 + 3 * gap) {
+			cols = 4;
+			w = Math.max(60, Math.min(140, (this.width - 8 - (cols - 1) * gap) / cols));
+			x0 = this.width / 2 - (cols * w + (cols - 1) * gap) / 2;
+			rows = (n + cols - 1) / cols;
+		}
+		if (rows * (h + gap) > room) {
+			h = Math.max(14, room / rows - gap);
+		}
 		// keep the grid (and the cancel button under it) inside short windows too
 		int y0 = Math.max(4, Math.min(top(), this.height - rows * (h + gap) - (previous != null ? 34 : 4)));
 		gridY = y0;

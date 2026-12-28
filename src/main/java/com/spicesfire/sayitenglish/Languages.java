@@ -96,7 +96,10 @@ public final class Languages {
 			vosk("hi", "hi_in", "हिन्दी", "vosk-model-small-hi-0.22"),
 			vosk("kk", "kk_kz", "Қазақша", "vosk-model-small-kz-0.42"),
 			vosk("uz", "uz_uz", "Oʻzbekcha", "vosk-model-small-uz-0.22"),
-			new Lang("et", List.of("et_ee"), "Eesti", "", "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small-q5_1.bin"));
+			new Lang("et", List.of("et_ee"), "Eesti", "", "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small-q5_1.bin"),
+			// 1.3.13: Slovak. Vosk has no Slovak model, so the shared Whisper small hears it; Minecraft's sk_sk is
+			// almost complete (about 99% of item, block, creature and biome names)
+			new Lang("sk", List.of("sk_sk"), "Slovenčina", "", "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small-q5_1.bin"));
 
 	/**
 	 * 1.3.0: regional variants, picked by the player (client only). The same speech model hears both; the item

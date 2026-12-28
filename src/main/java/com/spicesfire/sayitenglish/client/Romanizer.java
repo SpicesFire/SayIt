@@ -44,6 +44,7 @@ public final class Romanizer {
 			case "yue" -> jyutping(text, true);
 			case "ko" -> korean(text);
 			case "ja" -> Japanese.line(text);
+			case "de" -> German.line(text);
 			default -> null;
 		};
 	}
@@ -57,8 +58,8 @@ public final class Romanizer {
 	public static String plain(String text, String language) {
 		// Japanese: only the romaji, not the hiragana shown in front of it
 		// Chinese: always pinyin, Zhuyin cannot be typed on most keyboards
-		if ("en".equals(language)) {
-			return null; // IPA is for reading, nobody types it
+		if ("en".equals(language) || "de".equals(language)) {
+			return null; // IPA is for reading and the German article line shows the same word: nobody types them
 		}
 		String r = "ja".equals(language) ? Japanese.romaji(text)
 				: "yue".equals(language) ? jyutping(text, false).replaceAll("[0-9]", "")

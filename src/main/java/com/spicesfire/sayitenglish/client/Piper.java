@@ -98,6 +98,7 @@ final class Piper {
 		v("vi", "vi_VN-vais1000-medium-int8", 21574925, false);
 		v("ca", "ca_ES-upc_ona-medium-int8", 21037706, false);
 		v("hi", "hi_IN-priyamvada-medium-int8", 21097319, false);
+		v("sk", "sk_SK-lili-medium-int8", 21281868, false);
 		st("ja", "ja");
 		st("ko", "ko");
 		st("et", "et");
@@ -345,12 +346,14 @@ final class Piper {
 		boolean elder = Config.get().voiceType.equals("elder");
 		float length = (slow ? 1.6f : 1.05f) * pitch * (elder ? 1.12f : 1f);
 		int sid = v.supertonic() && pitchMale(language) ? ST_MAN : v.supertonic() ? ST_WOMAN : 0;
-		Path wav = cache.resolve(sha256(v.name() + "|" + v.speak() + "|" + sid + "|" + length + "|" + text).substring(0, 32) + ".wav");
+		// 1.3.13: named after what the voice reads, so Japanese words cached from kanji are made again from their reading
+		String said = spoken(text.replace('\n', ' '), language);
+		Path wav = cache.resolve(sha256(v.name() + "|" + v.speak() + "|" + sid + "|" + length + "|" + said).substring(0, 32) + ".wav");
 		if (!Files.exists(wav)) {
 			if (!loadNative()) {
 				return "error";
 			}
-			var audio = generate(v, spoken(text.replace('\n', ' '), language), 1f / length, sid);
+			var audio = generate(v, said, 1f / length, sid);
 			if (audio == null || audio.getSamples().length < 100) {
 				SayIt.LOGGER.warn("The built-in voice made no sound for: {}", text);
 				return "error";
@@ -388,13 +391,15 @@ final class Piper {
 
 	/**
 	 * The text as the borrowed language reads it best: Esperanto's letters as Croatian ones, Filipino's short
-	 * words spelled out, Uzbek's apostrophe letters plain.
+	 * words spelled out, Uzbek's apostrophe letters plain, Japanese kanji by their reading, German names with their article (1.3.13).
 	 */
 	static String spoken(String text, String language) {
 		return switch (language) {
 			case "eo" -> text.replace("ŝ", "š").replace("Ŝ", "Š").replace("ĉ", "č").replace("Ĉ", "Č")
 					.replace("ĝ", "dž").replace("Ĝ", "Dž").replace("ĵ", "ž").replace("Ĵ", "Ž")
 					.replace("ĥ", "h").replace("Ĥ", "H").replace("ŭ", "u").replace("Ŭ", "U");
+			case "ja" -> Japanese.forVoice(text);
+			case "de" -> German.forVoice(text);
 			case "fil" -> text.replaceAll("(?i)\\bng\\b", "nang").replaceAll("(?i)\\bmga\\b", "manga");
 			case "uz" -> text.replaceAll("([oOgG])['ʻ‘’`]", "$1").replace("ʼ", "")
 					.replace("SH", "Ş").replace("Sh", "Ş").replace("sh", "ş").replace("CH", "Ç").replace("Ch", "Ç").replace("ch", "ç")

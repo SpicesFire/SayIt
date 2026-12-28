@@ -6,7 +6,7 @@
 
 SayIt is a free Minecraft Java Edition mod that turns everyday gameplay into language practice. Every new item you get shows its name in the language you're learning, and you say it into your microphone to keep it. Speech recognition runs **offline on your own PC**, pronunciation is scored, words come back for spaced review, and a villager teacher helps when you get stuck.
 
-- **32 languages:** English, Mandarin Chinese, Japanese, Korean, German, Spanish, French, Italian, Portuguese, Polish, Russian, Ukrainian, Turkish, Norwegian, Hungarian, Swedish, Finnish, Dutch, Danish, Greek, Filipino, Traditional Chinese, Arabic, Cantonese, Czech, Vietnamese, Catalan, Esperanto, Hindi, Kazakh, Uzbek and Estonian.
+- **33 languages:** English, Mandarin Chinese, Japanese, Korean, German, Spanish, French, Italian, Portuguese, Polish, Russian, Ukrainian, Turkish, Norwegian, Hungarian, Swedish, Finnish, Dutch, Danish, Greek, Filipino, Traditional Chinese, Arabic, Cantonese, Czech, Vietnamese, Catalan, Esperanto, Hindi, Kazakh, Uzbek, Estonian and Slovak.
 - **Fabric, Forge and NeoForge**, Minecraft 1.20.1 to 26.4, in one mod.
 - **Free.** No account, no subscription.
 
@@ -29,7 +29,7 @@ SayIt is a free Minecraft Java Edition mod that turns everyday gameplay into lan
 - Reading help: pinyin for Chinese, furigana and romaji for Japanese, Latin letters for Korean, Russian and Ukrainian.
 
 **Hear it said right**
-- A built-in natural teacher voice, offline, in 31 of the 32 languages (nothing to install), as a woman, man, child or elderly voice. Optional ElevenLabs with your own key.
+- A built-in natural teacher voice, offline, in 32 of the 33 languages (nothing to install), as a woman, man, child or elderly voice. Optional ElevenLabs with your own key.
 - `I` reads the word, `K` reads it slowly. After a few misses the villager teacher says it syllable by syllable and the timer slows down.
 - `N` names the block or creature you're looking at.
 
@@ -38,6 +38,13 @@ SayIt is a free Minecraft Java Edition mod that turns everyday gameplay into lan
 - Hard mode (learn or die): 1, 3 or 5 wrong answers in a row and you die.
 - Answer time from 8 to 30 seconds, or no timer with 3 tries. Pause any time with `B`.
 - Daily streak with rewards, 10 advancements.
+
+**New in 1.3.13**
+- Slovak, the 33rd language: Minecraft's own Slovak names, everyday and furnace sentences in Slovak, the shared Whisper small model and a natural Slovak teacher voice.
+- German articles: every German item, block and creature name shows der/die/das in colour; the teacher voice says one-word names with their article.
+- Fix: the teacher no longer says an older word over a new question; a listening question always reads its own word.
+- Fix: the Japanese teacher voice reads kanji words by their reading (原木 was said wrong).
+- Fix: the language list fits the default 854x480 window again; the cancel button was cut off at the bottom.
 
 **New in 1.3.12**
 - Furnace sentences in all 32 languages: take metal, glass, bricks or stone out of a furnace and say it, like "I made glass in the furnace."
@@ -70,7 +77,7 @@ Other Minecraft language mods, as of December 2026:
 |---|---|---|---|---|---|
 | Loaders | Fabric, Forge, NeoForge | Fabric, Forge, NeoForge | Fabric | Fabric | Fabric, NeoForge |
 | Minecraft | 1.20.1 to 26.4 (13 jars) | 1.20.1 to 26.3 | 1.20.1, 1.21.1, 26.3 | 1.21.1 | 1.21.1, 26.4 |
-| Languages | 32, all in one jar | 27 | 23 (51 in its 1.3.0 pre-release) | 14 | 9, one jar per language |
+| Languages | 33, all in one jar | 27 | 23 (51 in its 1.3.0 pre-release) | 14 | 9, one jar per language |
 | Answer by voice | Yes, offline (Vosk + whisper.cpp), model downloads in game after you agree | Yes, offline (Vosk + Whisper), models installed in game | Yes, offline (Vosk) | Yes, offline (Vosk), model installed by hand | Optional beta, about 1.5 GB download |
 
 ## Download
@@ -79,19 +86,19 @@ Get the jar for your loader and Minecraft version from the **[latest release](ht
 
 | Loader | Minecraft | Java | File |
 |---|---|---|---|
-| Fabric | 26.4 | 25 | `sayitenglish-fabric-26.4-1.3.12.jar` |
-| Fabric | 26.3 | 25 | `sayitenglish-fabric-26.3-1.3.12.jar` |
-| Fabric | 26.2 | 25 | `sayitenglish-fabric-26.2-1.3.12.jar` |
-| Fabric | 26.1.2 | 25 | `sayitenglish-fabric-26.1.2-1.3.12.jar` |
-| Fabric | 1.21.11 | 21 | `sayitenglish-fabric-1.21.11-1.3.12.jar` |
-| Fabric | 1.21.10 | 21 | `sayitenglish-fabric-1.21.10-1.3.12.jar` |
-| Fabric | 1.20.1 | 17 | `sayitenglish-fabric-1.20.1-1.3.12.jar` |
-| Forge | 26.4 | 25 | `sayitenglish-forge-26.4-1.3.12.jar` |
-| Forge | 26.3 | 25 | `sayitenglish-forge-26.3-1.3.12.jar` |
-| Forge | 1.20.1 | 17 | `sayitenglish-forge-1.20.1-1.3.12.jar` |
-| NeoForge | 26.4 | 25 | `sayitenglish-neoforge-26.4-1.3.12.jar` |
-| NeoForge | 26.3 | 25 | `sayitenglish-neoforge-26.3-1.3.12.jar` |
-| NeoForge | 1.21.1 | 21 | `sayitenglish-neoforge-1.21.1-1.3.12.jar` |
+| Fabric | 26.4 | 25 | `sayitenglish-fabric-26.4-1.3.13.jar` |
+| Fabric | 26.3 | 25 | `sayitenglish-fabric-26.3-1.3.13.jar` |
+| Fabric | 26.2 | 25 | `sayitenglish-fabric-26.2-1.3.13.jar` |
+| Fabric | 26.1.2 | 25 | `sayitenglish-fabric-26.1.2-1.3.13.jar` |
+| Fabric | 1.21.11 | 21 | `sayitenglish-fabric-1.21.11-1.3.13.jar` |
+| Fabric | 1.21.10 | 21 | `sayitenglish-fabric-1.21.10-1.3.13.jar` |
+| Fabric | 1.20.1 | 17 | `sayitenglish-fabric-1.20.1-1.3.13.jar` |
+| Forge | 26.4 | 25 | `sayitenglish-forge-26.4-1.3.13.jar` |
+| Forge | 26.3 | 25 | `sayitenglish-forge-26.3-1.3.13.jar` |
+| Forge | 1.20.1 | 17 | `sayitenglish-forge-1.20.1-1.3.13.jar` |
+| NeoForge | 26.4 | 25 | `sayitenglish-neoforge-26.4-1.3.13.jar` |
+| NeoForge | 26.3 | 25 | `sayitenglish-neoforge-26.3-1.3.13.jar` |
+| NeoForge | 1.21.1 | 21 | `sayitenglish-neoforge-1.21.1-1.3.13.jar` |
 
 SayIt is also waiting for file review on CurseForge.
 
@@ -110,7 +117,7 @@ For multiplayer, install it on the server and on every player's game.
 
 ## FAQ
 
-**Can I learn English with it?** Yes. English is one of the 32 languages. Choose it when you join a world, or later in Settings (`U`).
+**Can I learn English with it?** Yes. English is one of the 33 languages. Choose it when you join a world, or later in Settings (`U`).
 
 **Do I need a microphone?** No. You can type every answer (`Y`) or choose Typing only in Settings. Multiple-choice questions only need a click.
 
@@ -140,7 +147,7 @@ The full source is in this repository (Stonecutter, one source tree for every lo
 
 ## Help with the languages
 
-The texts SayIt shows and the sentences it asks you to say are open here, for all 32 languages: **[language-data](language-data/)**. Found a mistake or a clumsy phrase? Propose a fix, the guide is in that folder.
+The texts SayIt shows and the sentences it asks you to say are open here, for all 33 languages: **[language-data](language-data/)**. Found a mistake or a clumsy phrase? Propose a fix, the guide is in that folder.
 
 ---
 

@@ -151,6 +151,41 @@ public final class Japanese {
 	}
 
 	/**
+	 * 1.3.13: the text as the built-in voice should get it. Supertonic guesses kanji and gets rarer words wrong (原木
+	 * came out as "ie no ku" or "hare me", never "genboku"), so every word with kanji is given in hiragana by its
+	 * dictionary reading, and the particles は and へ as they sound (わ, え); other kana and punctuation stay as written. Unchanged while Kuromoji is loading.
+	 */
+	static String forVoice(String text) {
+		if (!hasKanji(text)) {
+			return text;
+		}
+		prepare();
+		String fixed = fix(text);
+		if (fixed != null) {
+			return toHiragana(fixed);
+		}
+		Object tk = tokenizer;
+		if (tk == null) {
+			return text;
+		}
+		StringBuilder b = new StringBuilder();
+		try {
+			for (Object t : (List<?>) tokenize.invoke(tk, text)) {
+				String s = (String) surface.invoke(t);
+				String r = hasKanji(s) ? readingOf(t) : null;
+				if (r == null && "助詞".equals(partOfSpeech.invoke(t))) {
+					// with no kanji around it the voice reads the particles as written: は "ha", へ "he"
+					r = s.equals("は") ? "ワ" : s.equals("へ") ? "エ" : null;
+				}
+				b.append(r == null ? s : toHiragana(r));
+			}
+		} catch (ReflectiveOperationException e) {
+			return text;
+		}
+		return b.toString();
+	}
+
+	/**
 	 * The reading line under a Japanese word, as the player chose (Config.japaneseReading): romaji, with the
 	 * hiragana in front when the word has kanji ("さるのこしかけ · sarunokoshikake"), only one of the two, or
 	 * nothing (""). Words and particles may be spaced ("き の つるはし · ki no tsuruhashi"). Null while the kanji

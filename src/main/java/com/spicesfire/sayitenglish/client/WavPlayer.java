@@ -13,12 +13,21 @@ final class WavPlayer {
 	private WavPlayer() {
 	}
 
+	/**
+	 * 1.3.13: stop the line being played now (a new question came while the teacher was saying something else, so
+	 * the old word must not sound over the new one). Cleared when the next line starts.
+	 */
+	static volatile boolean cut;
+
 	static void play(Path wav) throws Exception {
 		play(wav, 1f);
 	}
 
 	/** Played {@code pitch} times faster: higher and quicker (a child), or lower and slower (an old man). */
 	static void play(Path wav, float pitch) throws Exception {
+		if (cut) {
+			return;
+		}
 		try (AudioInputStream in = AudioSystem.getAudioInputStream(wav.toFile())) {
 			AudioFormat o = in.getFormat();
 			AudioFormat f = new AudioFormat(o.getEncoding(), o.getSampleRate() * pitch, o.getSampleSizeInBits(),
@@ -35,10 +44,14 @@ final class WavPlayer {
 				line.start();
 				byte[] buf = new byte[8192];
 				int n;
-				while ((n = in.read(buf)) > 0) {
+				while (!cut && (n = in.read(buf)) > 0) {
 					line.write(buf, 0, n);
 				}
-				line.drain();
+				if (cut) {
+					line.flush();
+				} else {
+					line.drain();
+				}
 			} finally {
 				line.close(); // never left open: a busy device would silence every later word
 			}

@@ -174,7 +174,15 @@ public final class Words {
 			return inTarget(name);
 		}
 		String v = target().getOrDefault(item.getDescriptionId(), null);
-		return v != null ? clean(noPlaceholders(v)) : inTarget(name);
+		return v != null ? named(clean(noPlaceholders(v))) : inTarget(name);
+	}
+
+	/** 1.3.13: a German item, block or creature name is remembered, so its article can be shown (never a sentence). */
+	private static String named(String name) {
+		if ("de".equals(learning().code())) {
+			German.seen(name);
+		}
+		return name;
 	}
 
 	/** Leftover format slots (%s, %1$s) of a translation read without its arguments are dropped. */
@@ -193,7 +201,12 @@ public final class Words {
 	 * worked out safely right now (another thread asking for something more than a plain item name).
 	 */
 	public static String inTarget(Component c) {
-		return in(target(), c);
+		String s = in(target(), c);
+		// 1.3.13: German item, block and creature names are remembered for their article
+		if (s != null && c.getContents() instanceof TranslatableContents t && t.getKey().matches("(item|block|entity)\\..*")) {
+			named(s);
+		}
+		return s;
 	}
 
 	private static final Object SWAP = new Object();

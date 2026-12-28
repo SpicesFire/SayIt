@@ -161,6 +161,7 @@ public final class ChallengeSession {
 			return;
 		}
 		Echo.reset();
+		Speaker.newQuestion();
 		current = c;
 		prompt = Words.prompt(c);
 		startedAt = System.currentTimeMillis();
